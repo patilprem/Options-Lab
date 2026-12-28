@@ -1,0 +1,132 @@
+{
+ "name": "NIFTY",
+ "ts": "2026-07-10T11:00:00+05:30",
+ "expiry": "2026-07-14",
+ "spot": 23962.8,
+ "instruments": [
+  {
+   "tradingsymbol": "NIFTY2671423850CE",
+   "strike": 23850.0,
+   "instrument_type": "CE",
+   "exchange": "NFO"
+  },
+  {
+   "tradingsymbol": "NIFTY2671423850PE",
+   "strike": 23850.0,
+   "instrument_type": "PE",
+   "exchange": "NFO"
+  },
+  {
+   "tradingsymbol": "NIFTY2671423900CE",
+   "strike": 23900.0,
+   "instrument_type": "CE",
+   "exchange": "NFO"
+  },
+  {
+   "tradingsymbol": "NIFTY2671423900PE",
+   "strike": 23900.0,
+   "instrument_type": "PE",
+   "exchange": "NFO"
+  },
+  {
+   "tradingsymbol": "NIFTY2671423950CE",
+   "strike": 23950.0,
+   "instrument_type": "CE",
+   "exchange": "NFO"
+  },
+  {
+   "tradingsymbol": "NIFTY2671423950PE",
+   "strike": 23950.0,
+   "instrument_type": "PE",
+   "exchange": "NFO"
+  },
+  {
+   "tradingsymbol": "NIFTY2671424000CE",
+   "strike": 24000.0,
+   "instrument_type": "CE",
+   "exchange": "NFO"
+  },
+  {
+   "tradingsymbol": "NIFTY2671424000PE",
+   "strike": 24000.0,
+   "instrument_type": "PE",
+   "exchange": "NFO"
+  },
+  {
+   "tradingsymbol": "NIFTY2671424050CE",
+   "strike": 24050.0,
+   "instrument_type": "CE",
+   "exchange": "NFO"
+  },
+  {
+   "tradingsymbol": "NIFTY2671424050PE",
+   "strike": 24050.0,
+   "instrument_type": "PE",
+   "exchange": "NFO"
+  }
+ ],
+ "quotes": {
+  "NFO:NIFTY2671423850CE": {
+   "last_price": 205.75,
+   "oi": 544505,
+   "volume": 10861630
+  },
+  "NFO:NIFTY2671423850PE": {
+   "last_price": 84.65,
+   "oi": 2112110,
+   "volume": 50919115
+  },
+  "NFO:NIFTY2671423900CE": {
+   "last_price": 174.5,
+   "oi": 1934725,
+   "volume": 47122920
+  },
+  "NFO:NIFTY2671423900PE": {
+   "last_price": 103.05,
+   "oi": 4514770,
+   "volume": 110982235
+  },
+  "NFO:NIFTY2671423950CE": {
+   "last_price": 145,
+   "oi": 1406145,
+   "volume": 50144185
+  },
+  "NFO:NIFTY2671423950PE": {
+   "last_price": 124.2,
+   "oi": 2223325,
+   "volume": 75811125
+  },
+  "NFO:NIFTY2671424000CE": {
+   "last_price": 120.25,
+   "oi": 8020740,
+   "volume": 187106140
+  },
+  "NFO:NIFTY2671424000PE": {
+   "last_price": 149.25,
+   "oi": 6226935,
+   "volume": 207905945
+  },
+  "NFO:NIFTY2671424050CE": {
+   "last_price": 98.1,
+   "oi": 2964975,
+   "volume": 122563805
+  },
+  "NFO:NIFTY2671424050PE": {
+   "last_price": 176.5,
+   "oi": 1768780,
+   "volume": 107812835
+  }
+ },
+ "baseline": {
+  "23850|CE": 957905,
+  "23850|PE": 1646255,
+  "23900|CE": 3005340,
+  "23900|PE": 3653780,
+  "23950|CE": 1121575,
+  "23950|PE": 1027715,
+  "24000|CE": 6192615,
+  "24000|PE": 3481335,
+  "24050|CE": 1141270,
+  "24050|PE": 784095
+ }
+}
