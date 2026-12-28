@@ -424,6 +424,15 @@ is the answer six incidents never captured. `--probe` uses its own client, so
 its requests are OUTSIDE MarketHub's 3s gate and count against the same
 per-account budget: it spaces them 5s and takes `--names` to probe only the
 dark ones.
+For "where are today's OI levels and which way do writers lean?" run
+`scripts/oi_levels.py` (pure engine `app/engines/oi_levels.py`): call/put OI
+walls (R1/S1), fresh writing from OI change, PCR all/near-ATM/change-OI, max
+pain, ATM IV + skew, straddle-implied 1-day range, and a weighted bias score
+whose every component prints its reason. Sources: `--source dhan` (own client,
+5s spacing, outside MarketHub's gate), `--source kite` (Zerodha Kite Connect;
+no prev-day OI in Kite quotes, so the day's first run is saved as the
+OI-change baseline), `--source file`. Read-only. The score is an UNVALIDATED
+heuristic: validate it on chain_snapshots before trading size on it.
 For "would the NEW entry gates have taken my past trades?" run
 `scripts/entry_gate_replay.py` (read-only: temp copies of both DBs — never
 get_store(), whose SyntheticStore fallback under the service's DuckDB lock
