@@ -248,7 +248,7 @@ details summary{cursor:pointer;font-family:var(--disp);font-weight:700;font-size
     <div class="scroll"><table><thead><tr><th>Call OI</th><th>Change</th><th>LTP</th><th>IV</th><th style="text-align:center">Strike</th><th>IV</th><th>LTP</th><th>Change</th><th>Put OI</th></tr></thead><tbody id="tb"></tbody></table></div>
   </details>
 </section>
-<p class="note">Data: your Zerodha Kite connector, front strikes of the chosen expiry, option data refreshed every 15 seconds and index prices every 5 seconds while this page is visible (it pauses in a background tab and catches up when you return). The exchange updates open interest every few minutes, not every tick. OI change is measured from the first reading this page took today (or your last baseline reset), because Kite quotes carry no previous-day OI. IV is computed from option prices. The bias score is a hand-weighted rule of thumb that has not been backtested, and nothing here is trading advice.</p>
+<p class="note">Data: your Zerodha Kite connector, front strikes of the chosen expiry, option data refreshed every 15 seconds and index prices every 5 seconds while this page is visible (it pauses in a background tab and catches up when you return, and stops outside market hours, 9:15 am to 3:30 pm on weekdays). The exchange updates open interest every few minutes, not every tick. OI change is measured from the first reading this page took today (or your last baseline reset), because Kite quotes carry no previous-day OI. IV is computed from option prices. The bias score is a hand-weighted rule of thumb that has not been backtested, and nothing here is trading advice.</p>
 </main>
 
 <script>
@@ -332,7 +332,7 @@ const phone=matchMedia("(max-width:640px)");
 function liveText(){
   const t=new Date(updAt),n=Math.max(0,Math.ceil((nextAt-Date.now())/1000)),open=mktOpen();
   if(phone.matches){const hm=t.toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric",minute:"2-digit"});return open?"Live · "+(busy?"updating":String(n).padStart(2," ")+"s"):"Closed · "+hm}
-  return (open?"Live · ":"Market closed · ")+hhmm(t)+(busy?" · updating…":" · next in "+n+"s");
+  return (open?"Live · ":"Market closed · ")+hhmm(t)+(!open?"":busy?" · updating…":" · next in "+n+"s");
 }
 function showLive(){$("stat").textContent=liveText();$("dot").className="dot"+(mktOpen()?" live":"")}
 function say(text,kind){$("stat").textContent=text;$("dot").className="dot"+(kind?" "+kind:"")}
@@ -384,11 +384,11 @@ async function poll(){
   finally{busy=false;if(g===gen)schedule()}
 }
 function schedule(){
-  clearTimeout(timer);if(!watched)return;
+  clearTimeout(timer);if(!watched||!needData(last))return;
   const d=POLL*Math.min(8,2**Math.min(failN,3));nextAt=Date.now()+d;
   timer=setTimeout(()=>document.hidden?schedule():poll(),d);
 }
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&watched&&Date.now()>=nextAt)poll()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&watched&&Date.now()>=nextAt&&needData(last))poll()});
 setInterval(()=>{if(updAt&&watched&&!failN)showLive()},1000);
 function compute(idx,chain,center,q){
   const u=q[chain.underlying.id]||{},fut=chain.future&&q[chain.future.id];
@@ -529,7 +529,7 @@ async function bgCycle(){
   if(!mcp||bgBusy)return;
   if(document.hidden){bgTimer=setTimeout(bgCycle,BGPOLL);return}
   bgBusy=true;
-  try{for(const name of Object.keys(IDX)){if(name===state.idx)continue;try{await bgOne(name)}catch(e){sum[name]=sum[name]||null}renderGlance()}}
+  try{for(const name of Object.keys(IDX)){if(name===state.idx||!needData(sum[name]))continue;try{await bgOne(name)}catch(e){sum[name]=sum[name]||null}renderGlance()}}
   finally{bgBusy=false;bgTimer=setTimeout(bgCycle,BGPOLL)}
 }
 function glanceLv(a){
@@ -550,7 +550,17 @@ function glanceLv(a){
 const Q15=900000,cand={},ref={},pref={},brk={},prevKey={},prevBias={},lastAl={},flash={};
 let alog=store.get("alog:"+todayIST())||[],snd=!!store.get("snd"),actx=null,candBusy=false;
 const period=t=>Math.floor(t/Q15)*Q15;   // IST is UTC+5:30, so 15-minute candles line up with the epoch
-function mktOpen(){const d=istNow(),w=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes();return w>0&&w<6&&m>=555&&m<930}
+function inHours(t,to){const d=new Date(t+330*60000),w=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes();return w>0&&w<6&&m>=555&&m<to}
+function mktOpen(){return inHours(Date.now(),930)}                       // 09:15-15:30, weekdays: signals and alerts
+function fetchOn(t){return inHours(t==null?Date.now():t,935)}            // to 15:35, so the final closing prices are picked up
+// outside those hours each index is fetched once, then left alone until the next open
+function needData(a){return !a||fetchOn()||fetchOn(a.ts)}
+let wasOn=fetchOn();
+setInterval(()=>{const on=fetchOn();if(on&&!wasOn&&mcp){
+    for(const n of Object.keys(IDX)){delete cand[n];delete ref[n];delete pref[n];delete brk[n]}
+    if(state.expiry&&state.expiry<todayIST())state.expiry=null;
+    loadChain();bgCycle();
+  }wasOn=on},1000);
 // remember the levels as they stood when each candle started, and the last price seen in it
 function track(name,a,t){
   if(a.spot==null)return;logTick(name,a.spot,t||a.ts);const s=cand[name]||(cand[name]={}),b=period(t||a.ts);
@@ -580,13 +590,14 @@ async function candTick(){
   try{for(const name of Object.keys(IDX)){
     const s=cand[name]||(cand[name]={});
     if(s.for===b||!sum[name]||!sum[name].tok||(s.retry&&Date.now()<s.retry))continue;
-    if(s.last&&!mktOpen()){s.for=b;continue}
-    try{const k=await fetchCand(name);s.for=b;s.retry=0;if(k){onCandle(name,k);ch=true}}
+    if((s.last||s.idle)&&!fetchOn()){s.for=b;continue}
+    try{const k=await fetchCand(name);s.for=b;s.retry=0;s.idle=!k;if(k){onCandle(name,k);ch=true}}
     catch(e){s.retry=Date.now()+30000;if(s.self&&s.self.t===b-Q15){s.for=b;onCandle(name,s.self);ch=true}}   // fall back to the price this page saw
   }}finally{candBusy=false;if(ch)renderGlance()}
 }
 function signal(name,a,L){
   const sp=a.spot,f=v=>fmtN(v),tol=a.step*0.6;
+  if(!mktOpen())return {k:"wait",t:"CLOSED",x:"Last levels: "+[L.s1!=null?`support ${f(L.s1)}`:"",L.r1!=null?`resistance ${f(L.r1)}`:""].filter(Boolean).join(", ")+". Signals resume when the market opens."};
   let B=brk[name];if(B&&(Date.now()-B.t>4*Q15||(B.dir==="dn"?sp>B.level:sp<B.level))){delete brk[name];B=null}
   if(B&&B.dir==="dn"){const nx=L.s1!=null&&L.s1<B.level?L.s1:L.s2;return {k:"sell",t:"SELL · BREAKDOWN",al:1,key:"bd"+B.level,lv:B.level,tg:nx!=null&&nx<B.level?nx:null,x:`15-min candle closed at ${f(B.c)}, below support ${f(B.level)}.`+(nx!=null&&nx<B.level?` Next support ${f(nx)}.`:"")+` Back above ${f(B.level)} cancels it.`}}
   if(B&&B.dir==="up"){const nx=L.r1!=null&&L.r1>B.level?L.r1:L.r2;return {k:"buy",t:"BUY · BREAKOUT",al:1,key:"bu"+B.level,lv:B.level,tg:nx!=null&&nx>B.level?nx:null,x:`15-min candle closed at ${f(B.c)}, above resistance ${f(B.level)}.`+(nx!=null&&nx>B.level?` Next resistance ${f(nx)}.`:"")+` Back below ${f(B.level)} cancels it.`}}
@@ -623,7 +634,7 @@ $("snd").addEventListener("click",()=>{snd=!snd;store.set("snd",snd);sndLabel();
 document.addEventListener("pointerdown",()=>{if(snd&&!actx)audioOn()});   // browsers only allow sound after a tap
 setInterval(()=>{
   if(mktOpen()){const r=Math.ceil((Q15-Date.now()%Q15)/1000);$("cd").textContent=`15-min candle closes in ${String(Math.floor(r/60)).padStart(2,"0")}:${String(r%60).padStart(2,"0")}`}
-  else $("cd").textContent="Market closed";
+  else $("cd").textContent="Market closed · resumes 9:15 am";
   candTick();
 },1000);
 
@@ -631,7 +642,7 @@ setInterval(()=>{
 const UND={NIFTY:"NSE:NIFTY 50",BANKNIFTY:"NSE:NIFTY BANK",FINNIFTY:"NSE:NIFTY FIN SERVICE",SENSEX:"BSE:SENSEX"},PXPOLL=5000;
 let pxBusy=false,pxFail=0,pxNext=0;
 async function priceTick(){
-  if(pxBusy||!mcp||document.hidden||Date.now()<pxNext)return;
+  if(pxBusy||!mcp||document.hidden||!fetchOn()||Date.now()<pxNext)return;
   const names=Object.keys(IDX).filter(n=>sum[n]&&UND[n]);if(!names.length)return;
   pxBusy=true;pxNext=Date.now()+PXPOLL;
   try{
@@ -688,10 +699,10 @@ function renderGlance(){
     if(prevKey[name]!==undefined&&prevKey[name]!==S.key&&S.al){alertEv(name,S.key,S.t,S.x,S.k);logAdd(name,S,a)}
     prevKey[name]=S.key;
     // bias alert only when the direction itself flips (up / range / down), at most once in 10 minutes per index
-    if(prevBias[name]!==undefined&&prevBias[name][1]!==L.b[1])alertEv(name,"bias","Bias changed",`Now ${L.b[0]} (was ${prevBias[name][0]}).`,"x",600000);
-    prevBias[name]=L.b;
+    if(mktOpen()&&prevBias[name]!==undefined&&prevBias[name][1]!==L.b[1])alertEv(name,"bias","Bias changed",`Now ${L.b[0]} (was ${prevBias[name][0]}).`,"x",600000);
+    prevBias[name]=mktOpen()?L.b:undefined;
     const tm=t=>new Date(t).toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:false});
-    const wk=[L.wS?`Support ${f(L.s1)} weakening: put OI down ${L.wS}% from today's peak, a break below is more likely.`:"",L.wR?`Resistance ${f(L.r1)} weakening: call OI down ${L.wR}% from today's peak, a break above is more likely.`:""].filter(Boolean);
+    const wk=!mktOpen()?[]:[L.wS?`Support ${f(L.s1)} weakening: put OI down ${L.wS}% from today's peak, a break below is more likely.`:"",L.wR?`Resistance ${f(L.r1)} weakening: call OI down ${L.wR}% from today's peak, a break above is more likely.`:""].filter(Boolean);
     hs+=`<button type="button" class="sig sig-${S.k}${name===state.idx?" cur":""}${flash[name]>Date.now()?" flash":""}" data-i="${n}"><span class="sn">${n}<em>${fmtN(a.spot)}</em></span><span class="sb">${S.t}</span><span class="sx">${esc(S.x)}</span>`+
       (lc?`<span class="sc">Last 15-min close ${fmtN(lc.c)} (${tm(lc.t)}–${tm(lc.t+Q15)})</span>`:"")+wk.map(w=>`<span class="sw">${esc(w)}</span>`).join("")+`</button>`;
     h1+=`<tr data-i="${n}"${cur}><td class="n">${n}</td><td>${fmtN(a.spot)}<span class="st" style="color:${L.sc}">${L.st}</span><span class="sub tm">${hhmm(new Date(a.ts))}</span></td>`+
