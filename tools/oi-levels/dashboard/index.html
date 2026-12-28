@@ -31,6 +31,7 @@ button,select{font:inherit;color:inherit}
 .brand svg{flex:none;width:20px;height:20px}
 .sep{flex:1}
 .chip{flex:none;display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;padding:5px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--muted)}
+#stat{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px rgba(240,178,62,.5);flex:none}
 .dot.live{background:var(--green);box-shadow:0 0 8px rgba(61,217,143,.7)}
 .dot.err{background:var(--red);box-shadow:0 0 8px rgba(240,113,107,.6)}
@@ -44,7 +45,8 @@ button,select{font:inherit;color:inherit}
 .btn-primary:hover{background:var(--lime-2)}
 .btn-ghost{background:var(--panel);border:1px solid var(--line-2);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--faint)}
-select.btn{font-family:var(--mono);font-size:16px;font-weight:500;background:var(--panel);border:1px solid var(--line-2)}
+select.btn{appearance:none;-webkit-appearance:none;font-size:16px;font-weight:600;padding-right:38px;text-overflow:ellipsis;border:1px solid var(--line-2);
+ background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23B8F04A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 15px center}
 select option{background:#101612;color:var(--ink)}
 .lbl{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--faint)}
 /* layout */
@@ -145,15 +147,15 @@ details summary{cursor:pointer;font-family:var(--disp);font-weight:700;font-size
 @media (prefers-reduced-motion:no-preference){.meter i{transition:left .4s}}
 /* phones: compact two-row header, one-line index switcher, tighter panels */
 @media(max-width:640px){
- .tape{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 14px}
+ .tape{position:static;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 14px}
  .brand{font-size:15px}
  .tape .sep{display:none}
- .tape .chip{grid-row:1;grid-column:2;justify-self:end;font-size:11px;padding:4px 9px}
+ .tape .chip{grid-row:1;grid-column:2;justify-self:end;min-width:0;max-width:100%;font-size:11px;padding:4px 9px}
  .tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px}
  .tabs button{min-height:40px;padding:6px 2px;font-size:12px}
- .ctl{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:6px}
+ .ctl{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:6px}
  .ctl .btn{padding:8px 6px;font-size:12.5px;min-height:44px}
- select.btn{font-size:16px;padding:8px 10px}
+ .ctl select.btn{font-size:16px;padding:8px 26px 8px 13px;background-position:right 11px center}
  main{padding:12px 12px 24px;gap:12px}
  .panel-body{padding:12px}
  .panel-head{padding:12px}
@@ -324,6 +326,15 @@ function plan(a){
 
 /* ---------- data ---------- */
 const unwrap=r=>{let p=r&&r.payload;if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){}}if(!p&&r&&r.content){const t=r.content.find(c=>c.type==="text");if(t)try{p=JSON.parse(t.text)}catch(e){}}return p};
+const expLabel=e=>new Date(e+"T00:00:00Z").toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"short"})+(e.slice(0,4)===todayIST().slice(0,4)?"":" ’"+e.slice(2,4));
+const phone=matchMedia("(max-width:640px)");
+// status pill: short on phones so it never runs into the logo; says Closed outside market hours
+function liveText(){
+  const t=new Date(updAt),n=Math.max(0,Math.ceil((nextAt-Date.now())/1000)),open=mktOpen();
+  if(phone.matches){const hm=t.toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric",minute:"2-digit"});return open?"Live · "+(busy?"updating":String(n).padStart(2," ")+"s"):"Closed · "+hm}
+  return (open?"Live · ":"Market closed · ")+hhmm(t)+(busy?" · updating…":" · next in "+n+"s");
+}
+function showLive(){$("stat").textContent=liveText();$("dot").className="dot"+(mktOpen()?" live":"")}
 function say(text,kind){$("stat").textContent=text;$("dot").className="dot"+(kind?" "+kind:"")}
 function banner(t){$("msg").hidden=!t;$("msgt").textContent=t||""}
 
@@ -339,7 +350,7 @@ async function loadChain(){
     if(!d||!d.strikes)throw {message:"The option chain came back empty."};
     chain=d;state.expiry=d.expiry;save();
     const sel=$("exp");sel.textContent="";
-    for(const e of (d.expiries||[d.expiry]).slice(0,8)){const o=document.createElement("option");o.value=e;o.textContent=e;if(e===d.expiry)o.selected=true;sel.appendChild(o)}
+    for(const e of (d.expiries||[d.expiry]).slice(0,8)){const o=document.createElement("option");o.value=e;o.textContent=expLabel(e);if(e===d.expiry)o.selected=true;sel.appendChild(o)}
     $("expl").textContent="expiry "+d.expiry+(d.expiry_type?" ("+d.expiry_type+")":"");
     hist=(store.get("hist:"+state.idx+":"+d.expiry+":"+todayIST())||[]);
     await startWatch(null);
@@ -378,8 +389,7 @@ function schedule(){
   timer=setTimeout(()=>document.hidden?schedule():poll(),d);
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&watched&&Date.now()>=nextAt)poll()});
-setInterval(()=>{if(!updAt||!watched)return;const n=Math.max(0,Math.ceil((nextAt-Date.now())/1000));
-  if(failN)return;$("stat").textContent="Live · "+hhmm(new Date(updAt))+(busy?" · updating…":" · next in "+n+"s")},1000);
+setInterval(()=>{if(updAt&&watched&&!failN)showLive()},1000);
 function compute(idx,chain,center,q){
   const u=q[chain.underlying.id]||{},fut=chain.future&&q[chain.future.id];
   const today=todayIST(),rows=[];
@@ -413,7 +423,7 @@ function onQuotes(p){
   const h={t:a.ts,s:Math.round(a.score),p:spot};
   if(!hist.length||a.ts-hist[hist.length-1].t>20000){hist.push(h);hist=hist.slice(-400);store.set("hist:"+state.idx+":"+exp+":"+today,hist)}
   render(a);
-  updAt=Date.now();say("Live · "+hhmm(new Date(updAt)),"live");banner("");
+  updAt=Date.now();showLive();banner("");
   // re-centre the watched strikes when price drifts far from the middle
   const mid=center[Math.floor(center.length/2)].strike;
   if(Math.abs(spot-mid)>a.step*5){const {ss,ids}=symbolsAround(spot);center=ss;watched=ids}
