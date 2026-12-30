@@ -95,7 +95,10 @@ svg text{font-family:var(--mono)}
 .wrow small{color:var(--muted);font-size:12px}
 .trend svg{height:110px}
 .scroll{overflow-x:auto}
-.glance{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.glance{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.proof{margin:0 0 16px;font-size:12.5px;line-height:1.5;color:var(--muted);max-width:95ch}.proof b{color:var(--ink);font-weight:600}
+.tp{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:2px 0}
+.tp span{font-size:11px;color:var(--muted)}.tp b{display:block;font:600 15px/1.35 var(--mono);color:var(--ink)}
 .glance h3{margin:0 0 8px;font:600 13px/1.3 var(--display);color:var(--muted)}
 .gt td,.gt th{text-align:left;white-space:normal}
 .gt td{font-size:13.5px;padding:9px 10px;vertical-align:top}
@@ -113,8 +116,7 @@ svg text{font-family:var(--mono)}
 .sig .sn{font:600 13px/1.2 var(--display);color:var(--muted)}.sig .sn em{font:500 15px var(--mono);font-style:normal;color:var(--ink);margin-left:6px}
 .sig .sb{font:600 11px/1 var(--mono);letter-spacing:.08em;padding:5px 8px;border-radius:99px;white-space:nowrap;align-self:start;background:rgba(255,255,255,.07);color:var(--muted)}
 .sig .sx{grid-column:1/-1;font-size:13px;line-height:1.45;color:var(--ink)}
-.sig .sc,.sig .sw{grid-column:1/-1;font-size:11.5px;color:var(--faint);font-family:var(--mono)}
-.sig .sw{color:var(--amber);font-family:var(--body)}
+.sig .sc{grid-column:1/-1;font-size:11.5px;color:var(--faint);font-family:var(--mono)}
 .sig-buy{background:var(--green-tint);border-color:rgba(61,217,143,.4)}.sig-buy .sb{background:var(--green);color:#06140c}
 .sig-sell{background:var(--red-tint);border-color:rgba(240,113,107,.4)}.sig-sell .sb{background:var(--red);color:#1a0706}
 .sig-watch{background:var(--amber-tint);border-color:rgba(240,178,62,.4)}.sig-watch .sb{background:var(--amber);color:#1a1203}
@@ -123,9 +125,6 @@ svg text{font-family:var(--mono)}
 @keyframes fl{50%{box-shadow:0 0 0 2px var(--lime),0 0 22px rgba(184,240,74,.55)}}
 .ghead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .ghead .btn{padding:6px 12px;font-size:12px}
-.alog{margin:0 0 14px;padding:0;list-style:none;font-size:12.5px;color:var(--muted);display:grid;gap:4px}
-.alog li{display:flex;gap:8px}.alog time{font-family:var(--mono);color:var(--faint);flex:none}.alog b{color:var(--ink);font-weight:600;flex:none}
-.alog:empty{display:none}
 @media(max-width:1100px){.sigs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.sigs{grid-template-columns:minmax(0,1fr);gap:8px}.sig{padding:10px 12px}}
 .lsum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
@@ -186,15 +185,14 @@ details summary{cursor:pointer;font-family:var(--disp);font-weight:700;font-size
 <div class="msg" id="msg" hidden><p id="msgt"></p></div>
 
 <section class="panel" aria-labelledby="gh">
-  <div class="panel-head"><h2 id="gh">Signals and levels</h2><div class="ghead"><span class="lbl" id="cd"></span><button type="button" class="btn btn-ghost" id="snd" aria-pressed="false">Sound alerts: off</button></div></div>
+  <div class="panel-head"><h2 id="gh">Trade or no trade</h2><div class="ghead"><span class="lbl" id="cd"></span><button type="button" class="btn btn-ghost" id="snd" aria-pressed="false">Sound alerts: off</button></div></div>
   <div class="panel-body">
     <div class="sigs" id="sigs"></div>
-    <ul class="alog" id="alog" aria-label="Recent alerts"></ul>
+    <p class="proof"><b>How far to trust a setup:</b> over 3 years of NIFTY and BANKNIFTY prices, 15-minute closes across round-number levels reached the next level or closed in profit only about 3 times in 10, and the average result was close to zero before costs. Treat a setup as a plan with a known exit, not a prediction.</p>
     <div class="glance">
-      <div><h3>Where the floors and ceilings are</h3><div class="scroll"><table class="gt"><thead><tr><th>Index</th><th>Price<span class="lg"> now</span></th><th>Support<span class="lg"> (floor)</span></th><th>Resist<span class="lg">ance (ceiling)</span></th><th>Bias</th></tr></thead><tbody id="g1"></tbody></table></div></div>
-      <div><h3>What to do</h3><div class="scroll"><table class="gt"><thead><tr><th>Index</th><th>Stays above</th><th>Target</th><th>Closes below</th><th>Target</th></tr></thead><tbody id="g2"></tbody></table></div></div>
+      <div><h3>Levels</h3><div class="scroll"><table class="gt"><thead><tr><th>Index</th><th>Price<span class="lg"> now</span></th><th>Support<span class="lg"> (floor)</span></th><th>Resist<span class="lg">ance (ceiling)</span></th><th>Lean</th></tr></thead><tbody id="g1"></tbody></table></div></div>
     </div>
-    <p class="gnote"><b>BUY zone / SELL zone</b>: price is at a level that is holding. <b>BREAKOUT / BREAKDOWN</b>: a 15-minute candle closed beyond the level. <b>WATCH</b>: price crossed a level but the candle has not closed yet. <b>WAIT</b>: nothing to do. Watch only the first support. Act on a <b>15-minute candle closing</b> across it, not a quick touch. <b>Support</b>: many puts sold there, so sellers defend it like a floor. <b>Resistance</b>: many calls sold there, so it acts like a ceiling. <b>Mild up</b>: more puts being sold than calls. <b>Range</b>: both sides balanced. Rules of thumb, not trading advice; always use a stop-loss.</p>
+    <p class="gnote"><b>NO TRADE</b>: stay out. <b>GET READY</b>: price has crossed a level; wait for the 15-minute candle to close. <b>SETUP</b>: the candle closed across the level, and the next level is at least 1.5 times as far as the exit. <b>Support</b> is where most puts are sold, <b>resistance</b> where most calls are sold. <b>Lean</b> is what option sellers favour: background only, it never triggers a setup. Rules of thumb, not trading advice.</p>
   </div>
 </section>
 
@@ -205,7 +203,7 @@ details summary{cursor:pointer;font-family:var(--disp);font-weight:700;font-size
     <div class="chg" id="pxchg">&nbsp;</div>
     <div class="note" id="pxnote"></div>
     <div class="verdict">
-      <div class="lbl">Option-chain bias</div>
+      <div class="lbl">Option sellers' lean (background, not a signal)</div>
       <div class="v" id="bias">Waiting for data</div>
       <div class="note" id="conf">&nbsp;</div>
       <div class="meter" aria-hidden="true"><i id="needle" style="left:50%"></i></div>
@@ -225,7 +223,7 @@ details summary{cursor:pointer;font-family:var(--disp);font-weight:700;font-size
 
 <section class="grid3">
   <div class="panel"><div class="panel-head"><h2>Chain readings</h2></div><div class="panel-body"><div class="stats" id="stats"></div></div></div>
-  <div class="panel"><div class="panel-head"><h2>Why this bias</h2></div><div class="panel-body"><div class="why" id="why"></div></div></div>
+  <div class="panel"><div class="panel-head"><h2>Why this lean</h2></div><div class="panel-body"><div class="why" id="why"></div></div></div>
   <div class="panel trend"><div class="panel-head"><h2>This session</h2></div><div class="panel-body">
     <div class="lbl">Bias score</div>
     <svg id="tscore" aria-label="Bias score over the session"></svg>
@@ -235,11 +233,11 @@ details summary{cursor:pointer;font-family:var(--disp);font-weight:700;font-size
 </section>
 
 <section class="panel" aria-labelledby="lh">
-  <div class="panel-head"><h2 id="lh">Signal log</h2><div class="ghead"><span class="lbl">What price did after each signal</span><button type="button" class="btn btn-ghost" id="lclr">Clear log</button></div></div>
+  <div class="panel-head"><h2 id="lh">Signal log</h2><div class="ghead"><span class="lbl">What price did after each setup</span><button type="button" class="btn btn-ghost" id="lclr">Clear log</button></div></div>
   <div class="panel-body">
     <div class="lsum" id="lsum"></div>
     <div class="scroll"><table class="lg-t"><thead><tr><th>Time</th><th>Index</th><th>Signal</th><th>Entry</th><th>Level</th><th>Target</th><th>+15 min</th><th>+30 min</th><th>+60 min</th><th>Best</th><th>Worst</th><th>Result</th></tr></thead><tbody id="lrows"></tbody></table></div>
-    <p class="gnote">Every BUY and SELL signal is recorded with the price when it appeared, then followed for 60 minutes. The moves are in points <b>in the signal's direction</b>: plus means it went the signal's way. <b>Target hit</b>: price reached the target. <b>Level broke</b>: price went back through the level the signal relied on. Tracking only runs while this page is open, and the log is kept in this browser. A handful of signals proves nothing; judge a signal type after 30 or more.</p>
+    <p class="gnote">Every setup is recorded with the price when it appeared, then followed for 60 minutes. The moves are in points <b>in the signal's direction</b>: plus means it went the signal's way. <b>Target hit</b>: price reached the target. <b>Level broke</b>: a 15-minute candle closed back across the level. Tracking only runs while this page is open, and the log is kept in this browser. A handful of signals proves nothing; judge a signal type after 30 or more.</p>
   </div>
 </section>
 
@@ -316,9 +314,7 @@ function analyze(spot,rows,dte){
 function plan(a){
   const s=a.s1&&a.s1.k,r=a.r1&&a.r1.k,out=[];
   const s2=a.sup.map(w=>w.k).filter(k=>s!=null&&k<s).sort((x,y)=>y-x)[0],r2=a.res.map(w=>w.k).filter(k=>r!=null&&k>r).sort((x,y)=>x-y)[0];
-  if(a.label.includes("ullish")&&s!=null){out.push(`Buy dips toward ${s} while it holds. A 15-minute close below ${s} cancels the long idea.`);if(r!=null)out.push(`First target ${r}`+(r2?`; a break that holds above ${r} opens ${r2}.`:"."))}
-  else if(a.label.includes("earish")&&r!=null){out.push(`Sell rallies toward ${r} while it caps. A 15-minute close above ${r} cancels the short idea.`);if(s!=null)out.push(`First target ${s}`+(s2?`; a break that holds below ${s} opens ${s2}.`:"."))}
-  else if(s!=null&&r!=null)out.push(`Range ${s} to ${r}: fade moves into the walls, don't chase the middle. Trade a breakout only on a close beyond a wall whose OI is falling.`);
+  if(s!=null&&r!=null)out.push(`Between ${s} and ${r} there is no setup. One needs a 15-minute close above ${r} or below ${s}.`);
   if(a.move)out.push(`Expected range today about ${fmtN(a.spot-a.move)} to ${fmtN(a.spot+a.move)} (±${fmtN(a.move)}).`);
   if(a.tilt==null)out.push("No OI change yet: the score firms up once writing builds after the baseline.");
   return out;
@@ -547,8 +543,8 @@ function glanceLv(a){
   return {s1,s2,r1,r2,b,st,sc,wS,wR};
 }
 /* ---------- signals, 15-minute closes, alerts ---------- */
-const Q15=900000,cand={},ref={},pref={},brk={},prevKey={},prevBias={},lastAl={},flash={};
-let alog=store.get("alog:"+todayIST())||[],snd=!!store.get("snd"),actx=null,candBusy=false;
+const Q15=900000,cand={},ref={},pref={},brk={},flash={};
+let snd=!!store.get("snd"),actx=null,candBusy=false;
 const period=t=>Math.floor(t/Q15)*Q15;   // IST is UTC+5:30, so 15-minute candles line up with the epoch
 function inHours(t,to){const d=new Date(t+330*60000),w=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes();return w>0&&w<6&&m>=555&&m<to}
 function mktOpen(){return inHours(Date.now(),930)}                       // 09:15-15:30, weekdays: signals and alerts
@@ -576,7 +572,8 @@ async function fetchCand(name){
 }
 function onCandle(name,k){
   const s=cand[name];if(s.last&&s.last.t===k.t)return;s.last=k;
-  const a=sum[name];if(!a)return;const L=glanceLv(a);
+  logCandle(name,k);
+  const a=sum[name];if(!a)return;
   // a break needs the levels and the price from when that candle STARTED: price must begin on one side and close on the other
   const R=pref[name]&&pref[name].t===k.t?pref[name]:ref[name]&&ref[name].t===k.t?ref[name]:{};
   if(R.s1!=null&&R.p>R.s1&&k.c<R.s1)brk[name]={dir:"dn",level:R.s1,c:k.c,t:k.t};
@@ -595,39 +592,41 @@ async function candTick(){
     catch(e){s.retry=Date.now()+30000;if(s.self&&s.self.t===b-Q15){s.for=b;onCandle(name,s.self);ch=true}}   // fall back to the price this page saw
   }}finally{candBusy=false;if(ch)renderGlance()}
 }
+// Three states only. Bounces off a level are never a trade: that idea lost slightly on average in a 3-year price test.
+const MINRR=1.5;
 function signal(name,a,L){
-  const sp=a.spot,f=v=>fmtN(v),tol=a.step*0.6;
-  if(!mktOpen())return {k:"wait",t:"CLOSED",x:"Last levels: "+[L.s1!=null?`support ${f(L.s1)}`:"",L.r1!=null?`resistance ${f(L.r1)}`:""].filter(Boolean).join(", ")+". Signals resume when the market opens."};
-  let B=brk[name];if(B&&(Date.now()-B.t>4*Q15||(B.dir==="dn"?sp>B.level:sp<B.level))){delete brk[name];B=null}
-  if(B&&B.dir==="dn"){const nx=L.s1!=null&&L.s1<B.level?L.s1:L.s2;return {k:"sell",t:"SELL · BREAKDOWN",al:1,key:"bd"+B.level,lv:B.level,tg:nx!=null&&nx<B.level?nx:null,x:`15-min candle closed at ${f(B.c)}, below support ${f(B.level)}.`+(nx!=null&&nx<B.level?` Next support ${f(nx)}.`:"")+` Back above ${f(B.level)} cancels it.`}}
-  if(B&&B.dir==="up"){const nx=L.r1!=null&&L.r1>B.level?L.r1:L.r2;return {k:"buy",t:"BUY · BREAKOUT",al:1,key:"bu"+B.level,lv:B.level,tg:nx!=null&&nx>B.level?nx:null,x:`15-min candle closed at ${f(B.c)}, above resistance ${f(B.level)}.`+(nx!=null&&nx>B.level?` Next resistance ${f(nx)}.`:"")+` Back below ${f(B.level)} cancels it.`}}
-  const R=ref[name]||{},cS=[R.s1,L.s1].find(v=>v!=null&&sp<v),cR=[R.r1,L.r1].find(v=>v!=null&&sp>v);
-  if(cS!=null)return {k:"watch",t:"WATCH",al:1,key:"ws"+cS,x:`Below support ${f(cS)} by ${f(cS-sp)} pts. Not confirmed: wait for the 15-min candle to close below it.`};
-  if(cR!=null)return {k:"watch",t:"WATCH",al:1,key:"wr"+cR,x:`Above resistance ${f(cR)} by ${f(sp-cR)} pts. Not confirmed: wait for the 15-min candle to close above it.`};
-  const dS=L.s1!=null?sp-L.s1:Infinity,dR=L.r1!=null?L.r1-sp:Infinity;
-  if(dS<=tol&&dS<=dR){
-    if(L.wS)return {k:"wait",t:"WAIT",al:1,key:"xs"+L.s1,x:`At support ${f(L.s1)}, but it is weakening. Don't buy here yet.`};
-    if(L.b[1]==="dn")return {k:"wait",t:"WAIT",key:"w",x:`At support ${f(L.s1)}, but the bias is down. Don't buy against it.`};
-    return {k:"buy",t:"BUY ZONE",al:1,key:"bz"+L.s1,lv:L.s1,tg:L.r1,x:`At support ${f(L.s1)} (${f(dS)} pts above).`+(L.r1!=null?` Target ${f(L.r1)}.`:"")+` Exit on a 15-min close below ${f(L.s1)}.`};
+  const sp=a.spot,f=v=>fmtN(v),none=x=>({k:"wait",t:"NO TRADE",x});
+  if(!mktOpen())return {k:"wait",t:"CLOSED",x:"Last levels: "+[L.s1!=null?`support ${f(L.s1)}`:"",L.r1!=null?`resistance ${f(L.r1)}`:""].filter(Boolean).join(", ")+". Resumes when the market opens."};
+  let B=brk[name];if(B&&Date.now()-B.t>5*Q15){delete brk[name];B=null}   // one hour after the candle closed
+  if(B){
+    const d=B.dir==="up"?1:-1,side=d>0?"above":"below",back=d>0?"below":"above";
+    if(B.tg===undefined){   // fix the plan once, when the candle closes, so it does not move around afterwards
+      const nx=(d>0?[L.r1,L.r2]:[L.s1,L.s2]).find(v=>v!=null&&d*(v-B.c)>0&&v!==B.level);
+      B.tg=nx!=null?nx:null;B.risk=Math.max(Math.abs(B.c-B.level),a.step*0.5);B.rr=B.tg!=null?Math.abs(B.tg-B.c)/B.risk:0;
+    }
+    if(B.tg==null)return none(`Closed ${side} ${f(B.level)}, but there is no clear next level to aim for.`);
+    if(B.rr<MINRR)return none(`Closed ${side} ${f(B.level)}, but the next level ${f(B.tg)} is too close to be worth the risk.`);
+    if(d*(sp-B.tg)>=0)B.hit=1;
+    if(B.hit)return none(`The move from ${f(B.level)} already reached ${f(B.tg)}. Wait for a new setup.`);
+    if(d*(sp-B.c)>Math.abs(B.tg-B.c)/3)B.late=1;
+    if(B.late)return none(`Too late to enter, don't chase. If you are already in: exit on a 15-min close ${back} ${f(B.level)}, target ${f(B.tg)}.`);
+    if(d*(sp-B.level)<0)return none(`Price slipped back ${back} ${f(B.level)}. Don't enter. If you are already in, exit if this 15-min candle closes there.`);
+    return {k:d>0?"buy":"sell",t:d>0?"SETUP · UP":"SETUP · DOWN",B,lv:B.level,tg:B.tg,
+      x:`15-min candle closed ${side} ${f(B.level)}. Exit if a 15-min candle closes back ${back} it.`,plan:[["Enter near",f(B.c)],["Exit level",f(B.level)],["Target",f(B.tg)]],
+      foot:"The exit waits for a candle close, so a loss can be bigger than the gap to the exit level."};
   }
-  if(dR<=tol){
-    if(L.wR)return {k:"wait",t:"WAIT",al:1,key:"xr"+L.r1,x:`At resistance ${f(L.r1)}, but it is weakening. Don't sell here yet.`};
-    if(L.b[1]==="up")return {k:"wait",t:"WAIT",key:"w",x:`At resistance ${f(L.r1)}, but the bias is up. Don't sell against it.`};
-    return {k:"sell",t:"SELL ZONE",al:1,key:"sz"+L.r1,lv:L.r1,tg:L.s1,x:`At resistance ${f(L.r1)} (${f(dR)} pts below).`+(L.s1!=null?` Target ${f(L.s1)}.`:"")+` Exit on a 15-min close above ${f(L.r1)}.`};
-  }
-  return {k:"wait",t:"WAIT",key:"w",x:"Between levels: "+[L.s1!=null?`${f(dS)} pts above support ${f(L.s1)}`:"",L.r1!=null?`${f(dR)} pts below resistance ${f(L.r1)}`:""].filter(Boolean).join(", ")+"."};
+  const R=ref[name]||{};   // same test the candle close will use: price must have started this candle on the other side
+  if(R.s1!=null&&R.p>R.s1&&sp<R.s1)return {k:"watch",t:"GET READY",x:`Below support ${f(R.s1)}. Wait: it only counts if the 15-min candle closes below it.`};
+  if(R.r1!=null&&R.p<R.r1&&sp>R.r1)return {k:"watch",t:"GET READY",x:`Above resistance ${f(R.r1)}. Wait: it only counts if the 15-min candle closes above it.`};
+  if(L.s1==null&&L.r1==null)return none("No clear levels right now.");
+  return none("Next setup: a 15-min close "+[L.r1!=null?`above ${f(L.r1)}`:"",L.s1!=null?`below ${f(L.s1)}`:""].filter(Boolean).join(" or ")+".");
 }
 function beep(kind){
   if(!snd||!actx)return;try{const f=kind==="buy"?880:kind==="sell"?440:660,t0=actx.currentTime;
     for(const dt of [0,0.22]){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);
       g.gain.setValueAtTime(0.0001,t0+dt);g.gain.exponentialRampToValueAtTime(0.25,t0+dt+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dt+0.16);o.start(t0+dt);o.stop(t0+dt+0.18)}}catch(e){}
 }
-function alertEv(name,key,title,text,kind,quiet){
-  const id=name+":"+key,now=Date.now();if(lastAl[id]&&now-lastAl[id]<(quiet||180000))return;lastAl[id]=now;   // no repeat of the same alert within 3 minutes
-  alog.unshift({t:now,n:name,m:title+". "+text});alog=alog.slice(0,30);store.set("alog:"+todayIST(),alog);
-  flash[name]=now+7000;setTimeout(renderGlance,7200);beep(kind);renderLog();
-}
-function renderLog(){$("alog").innerHTML=alog.slice(0,4).map(e=>`<li><time>${hhmm(new Date(e.t))}</time><b>${esc(e.n)}</b><span>${esc(e.m)}</span></li>`).join("")}
+function alertSetup(name,S){flash[name]=Date.now()+7000;setTimeout(renderGlance,7200);beep(S.k)}
 function sndLabel(){$("snd").textContent="Sound alerts: "+(snd?"on":"off");$("snd").setAttribute("aria-pressed",snd?"true":"false")}
 function audioOn(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}}
 $("snd").addEventListener("click",()=>{snd=!snd;store.set("snd",snd);sndLabel();if(snd){audioOn();beep("x")}});
@@ -673,10 +672,14 @@ function logTick(name,px,now){
     if(mv>e.best)e.best=mv;if(mv<e.worst)e.worst=mv;
     if(e.m15==null&&age>=900000&&age<900000+LATE)e.m15=mv;
     if(e.m30==null&&age>=1800000&&age<1800000+LATE)e.m30=mv;
-    if(!e.res){if(e.tg!=null&&e.d*(px-e.tg)>=0)e.res="Target hit";else if(e.lv!=null&&e.d*(px-e.lv)<0)e.res="Level broke"}
+    if(!e.res){if(e.tg!=null&&e.d*(px-e.tg)>=0)e.res="Target hit";}
     if(age>=LOGWIN){if(age<LOGWIN+LATE)e.m60=mv;e.done=1;e.res=e.res||"No decision"}
     else if(!mktOpen()){e.done=1;e.res=e.res||"Market closed"}
   }
+  if(ch){store.set("siglog",slog);renderSlog()}
+}
+function logCandle(name,k){   // same exit rule as the card: a 15-minute close back across the level
+  let ch=false;for(const e of slog)if(!e.done&&!e.res&&e.n===name&&e.lv!=null&&k.t+Q15>e.t+60000&&e.d*(k.c-e.lv)<0){e.res="Level broke";ch=true}
   if(ch){store.set("siglog",slog);renderSlog()}
 }
 function renderSlog(){
@@ -684,36 +687,30 @@ function renderSlog(){
   const dt=t=>new Date(t).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
   const by={};for(const e of slog){if(!e.done||e.res==="Not tracked")continue;const g=by[e.ty]||(by[e.ty]={n:0,hit:0,brk:0,s:0,c:0});g.n++;if(e.res==="Target hit")g.hit++;if(e.res==="Level broke")g.brk++;if(e.m30!=null){g.s+=e.m30;g.c++}}
   const ks=Object.keys(by);
-  $("lsum").innerHTML=ks.length?ks.map(k=>{const g=by[k];return `<span><b>${esc(k)}</b> ${g.n} finished: ${g.hit} hit target, ${g.brk} level broke`+(g.c?`, average ${g.s/g.c>=0?"+":"−"}${fmtN(Math.abs(g.s/g.c))} pts after 30 min`:"")+`</span>`}).join(""):`<span>No finished signals yet. They appear here as the dashboard raises them.</span>`;
+  $("lsum").innerHTML=ks.length?ks.map(k=>{const g=by[k];return `<span><b>${esc(k)}</b> ${g.n} finished: ${g.hit} hit target, ${g.brk} level broke`+(g.c?`, average ${g.s/g.c>=0?"+":"−"}${fmtN(Math.abs(g.s/g.c))} pts after 30 min`:"")+`</span>`}).join(""):`<span>No finished setups yet. They appear here as the dashboard raises them.</span>`;
   $("lrows").innerHTML=slog.slice(0,40).map(e=>`<tr><td>${dt(e.t)}</td><td>${esc(e.n)}</td><td class="${e.d>0?"pos":"neg"}">${esc(e.ty)}</td><td>${fmtN(e.en)}</td><td>${e.lv!=null?fmtN(e.lv):"—"}</td><td>${e.tg!=null?fmtN(e.tg):"—"}</td><td>${mvH(e.m15)}</td><td>${mvH(e.m30)}</td><td>${mvH(e.m60)}</td><td>${mvH(e.best)}</td><td>${mvH(e.worst)}</td><td>${esc(e.res||"Tracking…")}${e.done?"":e.res?" (tracking…)":""}</td></tr>`).join("");
 }
 let clrArm=0;
 $("lclr").addEventListener("click",()=>{if(Date.now()-clrArm<4000){slog=[];store.set("siglog",slog);renderSlog();$("lclr").textContent="Clear log";clrArm=0}else{clrArm=Date.now();$("lclr").textContent="Tap again to clear";setTimeout(()=>{if(clrArm){$("lclr").textContent="Clear log";clrArm=0}},4000)}});
 
 function renderGlance(){
-  let h1="",h2="",hs="";
+  let h1="",hs="";
   for(const name of Object.keys(IDX)){
     const a=sum[name],cur=name===state.idx?' class="cur"':"",n=esc(name);
-    if(!a||a.spot==null){const w=mcp?"Loading…":"—";hs+=`<button type="button" class="sig${name===state.idx?" cur":""}" data-i="${n}"><span class="sn">${n}</span><span class="sb">—</span><span class="sx" style="color:var(--faint)">${w}</span></button>`;h1+=`<tr data-i="${n}"${cur}><td class="n">${n}</td><td colspan="4" style="color:var(--faint)">${w}</td></tr>`;h2+=`<tr data-i="${n}"${cur}><td class="n">${n}</td><td colspan="4" style="color:var(--faint)">${w}</td></tr>`;continue}
+    if(!a||a.spot==null){const w=mcp?"Loading…":"—";hs+=`<button type="button" class="sig${name===state.idx?" cur":""}" data-i="${n}"><span class="sn">${n}</span><span class="sb">—</span><span class="sx" style="color:var(--faint)">${w}</span></button>`;h1+=`<tr data-i="${n}"${cur}><td class="n">${n}</td><td colspan="4" style="color:var(--faint)">${w}</td></tr>`;continue}
     const L=glanceLv(a),f=v=>v==null?"—":fmtN(v),S=signal(name,a,L),lc=cand[name]&&cand[name].last;
-    if(prevKey[name]!==undefined&&prevKey[name]!==S.key&&S.al){alertEv(name,S.key,S.t,S.x,S.k);logAdd(name,S,a)}
-    prevKey[name]=S.key;
-    // bias alert only when the direction itself flips (up / range / down), at most once in 10 minutes per index
-    if(mktOpen()&&prevBias[name]!==undefined&&prevBias[name][1]!==L.b[1])alertEv(name,"bias","Bias changed",`Now ${L.b[0]} (was ${prevBias[name][0]}).`,"x",600000);
-    prevBias[name]=mktOpen()?L.b:undefined;
+    if(S.B&&!S.B.al){S.B.al=1;alertSetup(name,S);logAdd(name,S,a)}   // one alert per setup
     const tm=t=>new Date(t).toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:false});
-    const wk=!mktOpen()?[]:[L.wS?`Support ${f(L.s1)} weakening: put OI down ${L.wS}% from today's peak, a break below is more likely.`:"",L.wR?`Resistance ${f(L.r1)} weakening: call OI down ${L.wR}% from today's peak, a break above is more likely.`:""].filter(Boolean);
-    hs+=`<button type="button" class="sig sig-${S.k}${name===state.idx?" cur":""}${flash[name]>Date.now()?" flash":""}" data-i="${n}"><span class="sn">${n}<em>${fmtN(a.spot)}</em></span><span class="sb">${S.t}</span><span class="sx">${esc(S.x)}</span>`+
-      (lc?`<span class="sc">Last 15-min close ${fmtN(lc.c)} (${tm(lc.t)}–${tm(lc.t+Q15)})</span>`:"")+wk.map(w=>`<span class="sw">${esc(w)}</span>`).join("")+`</button>`;
+    hs+=`<button type="button" class="sig sig-${S.k}${name===state.idx?" cur":""}${flash[name]>Date.now()?" flash":""}" data-i="${n}"><span class="sn">${n}<em>${fmtN(a.spot)}</em></span><span class="sb">${S.t}</span>`+(S.plan?`<span class="tp">${S.plan.map(q=>`<span>${q[0]}<b>${q[1]}</b></span>`).join("")}</span>`:"")+`<span class="sx">${esc(S.x)}</span>`+(S.foot?`<span class="sc">${S.foot}</span>`:"")+
+      (lc?`<span class="sc">Last 15-min close ${fmtN(lc.c)} (${tm(lc.t)}–${tm(lc.t+Q15)})</span>`:"")+`</button>`;
     h1+=`<tr data-i="${n}"${cur}><td class="n">${n}</td><td>${fmtN(a.spot)}<span class="st" style="color:${L.sc}">${L.st}</span><span class="sub tm">${hhmm(new Date(a.ts))}</span></td>`+
       `<td><b class="sup">${f(L.s1)}</b>${L.s2!=null?`<span class="sub">then ${f(L.s2)}</span>`:""}</td>`+
       `<td><b class="res">${f(L.r1)}</b>${L.r2!=null?`<span class="sub">then ${f(L.r2)}</span>`:""}</td>`+
       `<td class="bias-${L.b[1]}">${L.b[0]}</td></tr>`;
-    h2+=`<tr data-i="${n}"${cur}><td class="n">${n}</td><td><b class="sup">${f(L.s1)}</b></td><td><b class="res">${f(L.r1)}</b></td><td><b class="sup">${f(L.s1)}</b></td><td>${L.s2!=null?`<b class="sup">${f(L.s2)}</b>`:"next support"}</td></tr>`;
   }
-  $("g1").innerHTML=h1;$("g2").innerHTML=h2;$("sigs").innerHTML=hs;
+  $("g1").innerHTML=h1;$("sigs").innerHTML=hs;
 }
-for(const id of ["g1","g2","sigs"])$(id).addEventListener("click",e=>{const r=e.target.closest("[data-i]");if(!r||!mcp||r.dataset.i===state.idx)return;state.idx=r.dataset.i;state.expiry=null;last=null;tabs();save();renderGlance();loadChain();window.scrollTo({top:0,behavior:"smooth"})});
+for(const id of ["g1","sigs"])$(id).addEventListener("click",e=>{const r=e.target.closest("[data-i]");if(!r||!mcp||r.dataset.i===state.idx)return;state.idx=r.dataset.i;state.expiry=null;last=null;tabs();save();renderGlance();loadChain();window.scrollTo({top:0,behavior:"smooth"})});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&mcp&&!bgBusy)bgCycle()});
 
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!mcp)return;state.idx=b.dataset.i;state.expiry=null;last=null;tabs();save();renderGlance();loadChain()});
@@ -725,7 +722,7 @@ function start(d){
   const p=store.get("prefs")||{};state.idx=(d&&d.idx)||p.idx||"NIFTY";state.expiry=(d&&d.expiry)||p.expiry||null;
   if(!IDX[state.idx])state.idx="NIFTY";
   if(state.expiry&&state.expiry<todayIST())state.expiry=null;
-  tabs();renderGlance();renderLog();sndLabel();renderSlog();
+  tabs();renderGlance();sndLabel();renderSlog();
   if(!window.claude||!window.claude.use){say("Open this page in Claude to connect","err");banner("This page reads live data through your Kite connector, which works only when the page is opened in Claude.");return}
   window.claude.use("mcp").then(m=>{mcp=m;if(!m){say("Kite not available","err");banner("This page needs your Zerodha Kite connector. Add it in Claude's connector settings (URL https://mcp.kite.trade/mcp), log in, and reload this page.");return}renderGlance();loadChain();bgTimer=setTimeout(bgCycle,4000)});
 }

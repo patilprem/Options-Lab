@@ -17,8 +17,13 @@ There are two ways to use it:
 - **`cli.py`**: a command-line report using the Kite Connect API directly.
   This needs the paid plan described below.
 
-The dashboard's signals are hand-weighted rules of thumb that have not been
-backtested. Nothing here is trading advice.
+The dashboard's setups are rules of thumb. A price-only test of the idea behind
+them (NIFTY and BANKNIFTY, 15-minute candles, 2024-2026, round-number levels
+standing in for open-interest levels) found no reliable edge: about 3 in 10
+breakouts were profitable, the average was close to zero before costs, and
+shifted "random" levels did about as well. Buying or selling a bounce off a
+level did no better, so the dashboard no longer offers it. The open-interest
+part itself is untested. Nothing here is trading advice.
 
 ## What you need first (command-line tool)
 
