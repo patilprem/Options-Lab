@@ -17,13 +17,22 @@ There are two ways to use it:
 - **`cli.py`**: a command-line report using the Kite Connect API directly.
   This needs the paid plan described below.
 
-The dashboard's setups are rules of thumb. A price-only test of the idea behind
-them (NIFTY and BANKNIFTY, 15-minute candles, 2024-2026, round-number levels
-standing in for open-interest levels) found no reliable edge: about 3 in 10
-breakouts were profitable, the average was close to zero before costs, and
-shifted "random" levels did about as well. Buying or selling a bounce off a
-level did no better, so the dashboard no longer offers it. The open-interest
-part itself is untested. Nothing here is trading advice.
+The dashboard's signals come from price charts, not from open interest:
+1-hour and 15-minute trend must agree, price must be on the right side of the
+day's average price and open, the heavyweight stocks must agree, and a
+5-minute trigger must fire between 9:30 and 13:30. Stop is 2x the 5-minute ATR,
+target is twice the stop, and the trade is closed after 2 hours.
+
+Tested on 5-minute candles from January 2024 to December 2026, in index points
+and before costs: NIFTY and SENSEX gave about one signal a day, about half won,
+and the average gain was roughly 0.15 times the risk. BANKNIFTY showed no gain.
+Caveats: about 40 rule variants were tried, so the result is flattered by
+selection; NIFTY and SENSEX move together, so they are not two independent
+confirmations; option costs and time decay are not modelled.
+`research/mtf_backtest.py` holds the test engine (it expects Kite 5-minute
+candle files). Open interest is shown as levels only; earlier tests of
+OI-style level signals found no edge.
+Nothing here is trading advice.
 
 ## What you need first (command-line tool)
 

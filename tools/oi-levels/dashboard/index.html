@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Option levels live</title>
-<meta name="claude:search" content="A live intraday options dashboard for Indian index options (NIFTY, BANKNIFTY, FINNIFTY, SENSEX) that reads the option chain through the viewer's Zerodha Kite connector. It draws call and put open interest by strike as a butterfly chart, marks support, resistance, max pain and the expected day range, and scores a bullish or bearish bias with the reasons. A dark trading-terminal look, like an OI analysis or option chain screen.">
+<meta name="claude:search" content="A live intraday options dashboard for Indian index options (NIFTY, BANKNIFTY, SENSEX) that reads the option chain through the viewer's Zerodha Kite connector. It draws call and put open interest by strike as a butterfly chart, marks support, resistance, max pain and the expected day range, and scores a bullish or bearish bias with the reasons. A dark trading-terminal look, like an OI analysis or option chain screen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -109,28 +109,30 @@ svg text{font-family:var(--mono)}
 .gt .sub{display:block;font-size:11px;color:var(--faint);margin-top:2px}
 .gt .st{display:block;font-size:11px;margin-top:2px}
 .gt .bias-up{color:var(--green)}.gt .bias-dn{color:var(--red)}.gt .bias-rg{color:var(--ink)}
-.sigs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.sigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
 .sig{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-content:start;padding:12px 14px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line-2)}
 .sig:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .sig.cur{border-color:rgba(184,240,74,.45)}
 .sig .sn{font:600 13px/1.2 var(--display);color:var(--muted)}.sig .sn em{font:500 15px var(--mono);font-style:normal;color:var(--ink);margin-left:6px}
 .sig .sb{font:600 11px/1 var(--mono);letter-spacing:.08em;padding:5px 8px;border-radius:99px;white-space:nowrap;align-self:start;background:rgba(255,255,255,.07);color:var(--muted)}
 .sig .sx{grid-column:1/-1;font-size:13px;line-height:1.45;color:var(--ink)}
-.sig .sc{grid-column:1/-1;font-size:11.5px;color:var(--faint);font-family:var(--mono)}
+.sig .sc{grid-column:1/-1;font-size:11.5px;color:var(--muted);font-family:var(--mono)}
 .sig-buy{background:var(--green-tint);border-color:rgba(61,217,143,.4)}.sig-buy .sb{background:var(--green);color:#06140c}
 .sig-sell{background:var(--red-tint);border-color:rgba(240,113,107,.4)}.sig-sell .sb{background:var(--red);color:#1a0706}
+.sig-hold{border-color:rgba(184,240,74,.35)}.sig-hold .sb{background:var(--lime-dim);color:var(--lime)}
+.sig .sf{color:var(--muted);font-size:12.5px}.sig .sn2{color:var(--amber)}
 .sig-watch{background:var(--amber-tint);border-color:rgba(240,178,62,.4)}.sig-watch .sb{background:var(--amber);color:#1a1203}
 .sig.flash{box-shadow:0 0 0 2px var(--lime)}
 @media (prefers-reduced-motion:no-preference){.sig.flash{animation:fl 1s ease-in-out 6}}
 @keyframes fl{50%{box-shadow:0 0 0 2px var(--lime),0 0 22px rgba(184,240,74,.55)}}
 .ghead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .ghead .btn{padding:6px 12px;font-size:12px}
-@media(max-width:1100px){.sigs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.sigs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.sigs{grid-template-columns:minmax(0,1fr);gap:8px}.sig{padding:10px 12px}}
 .lsum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .lsum span{font-size:12.5px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 11px}
 .lsum b{color:var(--ink);font-weight:600}
-.lg-t td,.lg-t th{text-align:right}.lg-t td:nth-child(-n+3),.lg-t th:nth-child(-n+3),.lg-t td:last-child,.lg-t th:last-child{text-align:left}
+.lg-t td,.lg-t th{text-align:right}.lg-t td:nth-child(-n+3),.lg-t th:nth-child(-n+3){text-align:left}.lg-t td:last-child,.lg-t th:last-child{text-align:left;padding-left:18px}
 .lg-t td{font-size:12.5px}.pos{color:var(--green)}.neg{color:var(--red)}
 .gnote{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
 .gnote b{color:var(--ink);font-weight:600}
@@ -150,7 +152,7 @@ details summary{cursor:pointer;font-family:var(--disp);font-weight:700;font-size
  .brand{font-size:15px}
  .tape .sep{display:none}
  .tape .chip{grid-row:1;grid-column:2;justify-self:end;min-width:0;max-width:100%;font-size:11px;padding:4px 9px}
- .tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px}
+ .tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px}
  .tabs button{min-height:40px;padding:6px 2px;font-size:12px}
  .ctl{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:6px}
  .ctl .btn{padding:8px 6px;font-size:12.5px;min-height:44px}
@@ -185,14 +187,14 @@ details summary{cursor:pointer;font-family:var(--disp);font-weight:700;font-size
 <div class="msg" id="msg" hidden><p id="msgt"></p></div>
 
 <section class="panel" aria-labelledby="gh">
-  <div class="panel-head"><h2 id="gh">Trade or no trade</h2><div class="ghead"><span class="lbl" id="cd"></span><button type="button" class="btn btn-ghost" id="snd" aria-pressed="false">Sound alerts: off</button></div></div>
+  <div class="panel-head"><h2 id="gh">Signals</h2><div class="ghead"><span class="lbl" id="cd"></span><button type="button" class="btn btn-ghost" id="snd" aria-pressed="false">Sound alerts: off</button></div></div>
   <div class="panel-body">
     <div class="sigs" id="sigs"></div>
-    <p class="proof"><b>How far to trust a setup:</b> over 3 years of NIFTY and BANKNIFTY prices, 15-minute closes across round-number levels reached the next level or closed in profit only about 3 times in 10, and the average result was close to zero before costs. Treat a setup as a plan with a known exit, not a prediction.</p>
+    <p class="proof"><b>How far to trust a signal:</b> tested on 3 years of 5-minute data. NIFTY and SENSEX: about 1 signal a day, 5 in 10 won, and wins were twice the size of losses, before costs. BANKNIFTY: no gain. The target and stop are index levels; an option also loses value with time, so exit on time if neither is hit.</p>
     <div class="glance">
       <div><h3>Levels</h3><div class="scroll"><table class="gt"><thead><tr><th>Index</th><th>Price<span class="lg"> now</span></th><th>Support<span class="lg"> (floor)</span></th><th>Resist<span class="lg">ance (ceiling)</span></th><th>Lean</th></tr></thead><tbody id="g1"></tbody></table></div></div>
     </div>
-    <p class="gnote"><b>NO TRADE</b>: stay out. <b>GET READY</b>: price has crossed a level; wait for the 15-minute candle to close. <b>SETUP</b>: the candle closed across the level, and the next level is at least 1.5 times as far as the exit. <b>Support</b> is where most puts are sold, <b>resistance</b> where most calls are sold. <b>Lean</b> is what option sellers favour: background only, it never triggers a setup. Rules of thumb, not trading advice.</p>
+    <p class="gnote"><b>BUY CALL / BUY PUT</b>: all checks agree and the 5-minute trigger just fired; shown for 5 minutes only. <b>READY</b>: bias is clear, waiting for the trigger. <b>IN TRADE</b>: a signal is running; don't enter late. <b>NO TRADE</b>: stay out. <b>1H, 15M</b>: trend on the 1-hour and 15-minute charts. <b>Day</b>: price against today's average price and today's open. <b>Big stocks</b>: HDFC Bank, ICICI Bank and Reliance (the two banks for BANKNIFTY). <b>Support / resistance</b>: where most puts / calls are sold. Not trading advice.</p>
   </div>
 </section>
 
@@ -233,11 +235,11 @@ details summary{cursor:pointer;font-family:var(--disp);font-weight:700;font-size
 </section>
 
 <section class="panel" aria-labelledby="lh">
-  <div class="panel-head"><h2 id="lh">Signal log</h2><div class="ghead"><span class="lbl">What price did after each setup</span><button type="button" class="btn btn-ghost" id="lclr">Clear log</button></div></div>
+  <div class="panel-head"><h2 id="lh">Signal log</h2><div class="ghead"><span class="lbl">Every signal and its result</span><button type="button" class="btn btn-ghost" id="lclr">Clear log</button></div></div>
   <div class="panel-body">
     <div class="lsum" id="lsum"></div>
-    <div class="scroll"><table class="lg-t"><thead><tr><th>Time</th><th>Index</th><th>Signal</th><th>Entry</th><th>Level</th><th>Target</th><th>+15 min</th><th>+30 min</th><th>+60 min</th><th>Best</th><th>Worst</th><th>Result</th></tr></thead><tbody id="lrows"></tbody></table></div>
-    <p class="gnote">Every setup is recorded with the price when it appeared, then followed for 60 minutes. The moves are in points <b>in the signal's direction</b>: plus means it went the signal's way. <b>Target hit</b>: price reached the target. <b>Level broke</b>: a 15-minute candle closed back across the level. Tracking only runs while this page is open, and the log is kept in this browser. A handful of signals proves nothing; judge a signal type after 30 or more.</p>
+    <div class="scroll"><table class="lg-t"><thead><tr><th>Time</th><th>Index</th><th>Signal</th><th>Entry</th><th>Stop</th><th>Target</th><th>Result (pts)</th><th>Outcome</th></tr></thead><tbody id="lrows"></tbody></table></div>
+    <p class="gnote">Results are in index points, by the same rules as the card: stop, target, or exit after 2 hours. The log is rebuilt from the candles each time, so it stays complete even if the page was closed. Kept in this browser.</p>
   </div>
 </section>
 
@@ -246,12 +248,12 @@ details summary{cursor:pointer;font-family:var(--disp);font-weight:700;font-size
     <div class="scroll"><table><thead><tr><th>Call OI</th><th>Change</th><th>LTP</th><th>IV</th><th style="text-align:center">Strike</th><th>IV</th><th>LTP</th><th>Change</th><th>Put OI</th></tr></thead><tbody id="tb"></tbody></table></div>
   </details>
 </section>
-<p class="note">Data: your Zerodha Kite connector, front strikes of the chosen expiry, option data refreshed every 15 seconds and index prices every 5 seconds while this page is visible (it pauses in a background tab and catches up when you return, and stops outside market hours, 9:15 am to 3:30 pm on weekdays). The exchange updates open interest every few minutes, not every tick. OI change is measured from the first reading this page took today (or your last baseline reset), because Kite quotes carry no previous-day OI. IV is computed from option prices. The bias score is a hand-weighted rule of thumb that has not been backtested, and nothing here is trading advice.</p>
+<p class="note">Data: your Zerodha Kite connector, front strikes of the chosen expiry, option data refreshed every 15 seconds and index prices every 5 seconds, 5-minute charts after each candle closes, while this page is visible (it pauses in a background tab and catches up when you return, and stops outside market hours, 9:15 am to 3:30 pm on weekdays). The exchange updates open interest every few minutes, not every tick. OI change is measured from the first reading this page took today (or your last baseline reset), because Kite quotes carry no previous-day OI. IV is computed from option prices. The bias score is a hand-weighted rule of thumb that has not been backtested, and nothing here is trading advice.</p>
 </main>
 
 <script>
 {
-const IDX={NIFTY:"NIFTY",BANKNIFTY:"BANKNIFTY",FINNIFTY:"FINNIFTY",SENSEX:"SENSEX"};
+const IDX={NIFTY:"NIFTY",BANKNIFTY:"BANKNIFTY",SENSEX:"SENSEX"};
 const EXCH={SENSEX:"BFO"};
 const WIN=12, NSTRIKES=30, POLL=15000;
 const $=id=>document.getElementById(id);
@@ -314,7 +316,7 @@ function analyze(spot,rows,dte){
 function plan(a){
   const s=a.s1&&a.s1.k,r=a.r1&&a.r1.k,out=[];
   const s2=a.sup.map(w=>w.k).filter(k=>s!=null&&k<s).sort((x,y)=>y-x)[0],r2=a.res.map(w=>w.k).filter(k=>r!=null&&k>r).sort((x,y)=>x-y)[0];
-  if(s!=null&&r!=null)out.push(`Between ${s} and ${r} there is no setup. One needs a 15-minute close above ${r} or below ${s}.`);
+  if(s!=null&&r!=null)out.push(`Option sellers are defending ${s} below and ${r} above.`);
   if(a.move)out.push(`Expected range today about ${fmtN(a.spot-a.move)} to ${fmtN(a.spot+a.move)} (±${fmtN(a.move)}).`);
   if(a.tilt==null)out.push("No OI change yet: the score firms up once writing builds after the baseline.");
   return out;
@@ -415,7 +417,7 @@ function compute(idx,chain,center,q){
 function onQuotes(p){
   const q=p&&(p.data||p);if(!q)return;
   const a=compute(state.idx,chain,center,q),spot=a.spot,exp=chain.expiry,today=todayIST();
-  last=a;sum[state.idx]=a;track(state.idx,a);renderGlance();
+  last=a;sum[state.idx]=a;renderGlance();
   const h={t:a.ts,s:Math.round(a.score),p:spot};
   if(!hist.length||a.ts-hist[hist.length-1].t>20000){hist.push(h);hist=hist.slice(-400);store.set("hist:"+state.idx+":"+exp+":"+today,hist)}
   render(a);
@@ -517,7 +519,7 @@ async function bgOne(name){
   if(!b.chain||b.chain.expiry<todayIST()){const p=unwrap(await mcp.callTool("Kite","market",chainInput(name),{cache:{staleTime:3600000,gcTime:3600000}}));const d=p&&(p.data||p);if(!d||!d.strikes)throw {message:"empty chain"};b.chain=d;b.center=null}
   if(!b.center){const p=unwrap(await mcp.callTool("Kite","market",{mode:"ltp",instruments:[b.chain.underlying.id]},{cache:false}));const q=p&&(p.data||p),v=q&&q[b.chain.underlying.id];if(!v||!v.last_price)throw {message:"no price"};b.center=pickCenter(b.chain,v.last_price)}
   const p=unwrap(await mcp.callTool("Kite","market",{mode:"quote",instruments:idsOf(b.chain,b.center)},{cache:false}));const q=p&&(p.data||p);if(!q)throw {message:"no quotes"};
-  const a=compute(name,b.chain,b.center,q);sum[name]=a;track(name,a);
+  const a=compute(name,b.chain,b.center,q);sum[name]=a;
   const mid=b.center[Math.floor(b.center.length/2)].strike;if(a.spot&&Math.abs(a.spot-mid)>a.step*5)b.center=pickCenter(b.chain,a.spot);
 }
 async function bgCycle(){
@@ -542,10 +544,63 @@ function glanceLv(a){
   const wS=sr&&sr.phi>0&&sr.poi<0.9*sr.phi?Math.round((1-sr.poi/sr.phi)*100):0,wR=rr&&rr.chi>0&&rr.coi<0.9*rr.chi?Math.round((1-rr.coi/rr.chi)*100):0;
   return {s1,s2,r1,r2,b,st,sc,wS,wR};
 }
-/* ---------- signals, 15-minute closes, alerts ---------- */
-const Q15=900000,cand={},ref={},pref={},brk={},flash={};
-let snd=!!store.get("snd"),actx=null,candBusy=false;
-const period=t=>Math.floor(t/Q15)*Q15;   // IST is UTC+5:30, so 15-minute candles line up with the epoch
+/* ---------- chart read: trend on 1-hour and 15-minute, entry on 5-minute. Rules fixed by a 3-year test; do not tune by eye ---------- */
+/*TA-START*/
+const TA=(()=>{
+  const ema=(xs,n)=>{const k=2/(n+1),o=[];let e=null;for(const x of xs){e=e===null?x:e+k*(x-e);o.push(e)}return o};
+  const mins=d=>(+d.slice(11,13))*60+(+d.slice(14,16))-555,day=d=>d.slice(0,10),hm=d=>d.slice(11,16);
+  function atr(b,n=14){const o=[];let a=null;b.forEach((c,i)=>{const tr=i?Math.max(c.h-c.l,Math.abs(c.h-b[i-1].c),Math.abs(c.l-b[i-1].c)):c.h-c.l;a=a===null?tr:(a*(n-1)+tr)/n;o.push(a)});return o}
+  // higher-timeframe closes, plus for every 5-min bar the index of the last COMPLETED higher bar
+  function agg(b,m){const out=[],last=[];let key=null;
+    b.forEach((c,i)=>{const k=day(c.d)+"|"+Math.floor(mins(c.d)/m);
+      if(k!==key){out.push(c.c);key=k}else out[out.length-1]=c.c;
+      const nx=b[i+1],done=nx?day(nx.d)+"|"+Math.floor(mins(nx.d)/m)!==k:(mins(c.d)+5)%m===0||hm(c.d)==="15:25";
+      last.push(done?out.length-1:out.length-2)});
+    return {c:out,last}}
+  function dayStats(b){const avg=[],dop=[],n=[];let s=0,k=0,d0=null,o=null;
+    for(const c of b){if(day(c.d)!==d0){d0=day(c.d);s=0;k=0;o=c.o}k++;s+=(c.h+c.l+c.c)/3;avg.push(s/k);dop.push(o);n.push(k)}
+    return {avg,dop,n}}
+  function prep(b){const cl=b.map(c=>c.c),m15=agg(b,15),h1=agg(b,60);
+    m15.e9=ema(m15.c,9);m15.e21=ema(m15.c,21);h1.e20=ema(h1.c,20);
+    return Object.assign({b,cl,e9:ema(cl,9),e20:ema(cl,20),atr:atr(b),m15,h1},dayStats(b))}
+  function trend(P,i,tag){const T=P[tag],j=T.last[i];if(j<25)return 0;
+    if(tag==="h1")return T.c[j]>T.e20[j]&&T.e20[j]>T.e20[j-3]?1:T.c[j]<T.e20[j]&&T.e20[j]<T.e20[j-3]?-1:0;
+    return T.e9[j]>T.e21[j]&&T.c[j]>T.e21[j]?1:T.e9[j]<T.e21[j]&&T.c[j]<T.e21[j]?-1:0}
+  const hi=(b,a,z)=>{let v=-Infinity;for(let i=a;i<z;i++)v=Math.max(v,b[i].h);return v},lo=(b,a,z)=>{let v=Infinity;for(let i=a;i<z;i++)v=Math.min(v,b[i].l);return v};
+  // 5-minute triggers, in this order: opening-range break, 1-hour high/low break, pullback to the 20 EMA that resumes
+  function trig(P,i){const b=P.b,c=b[i],k=P.n[i];
+    if(k>6){const a=i-k+1,hh=hi(b,a,a+6),ll=lo(b,a,a+6);if(c.c>hh&&b[i-1].c<=hh)return [1,"broke the first 30 minutes' high"];if(c.c<ll&&b[i-1].c>=ll)return [-1,"broke the first 30 minutes' low"]}
+    if(k>12&&c.h-c.l<=2.5*P.atr[i]){if(c.c>hi(b,i-12,i))return [1,"broke the last hour's high"];if(c.c<lo(b,i-12,i))return [-1,"broke the last hour's low"]}
+    const eMax=Math.max(P.e20[i-3],P.e20[i-2],P.e20[i-1]),eMin=Math.min(P.e20[i-3],P.e20[i-2],P.e20[i-1]);
+    if(lo(b,i-3,i)<=eMax&&c.c>b[i-1].h&&c.c>P.e9[i])return [1,"pullback ended, price turned up"];
+    if(hi(b,i-3,i)>=eMin&&c.c<b[i-1].l&&c.c<P.e9[i])return [-1,"bounce ended, price turned down"];
+    return [0,""]}
+  function stockDir(b){const S=dayStats(b),m=new Map();b.forEach((c,i)=>m.set(c.d,c.c>S.avg[i]&&c.c>S.dop[i]?1:c.c<S.avg[i]&&c.c<S.dop[i]?-1:0));return m}
+  const STOP=2,TGT=2,HOLD=24,FROM="09:30",TO="13:30";
+  function read(P,i,stocks){const c=P.b[i],px=c.c,dd=px>P.avg[i]&&px>P.dop[i]?1:px<P.avg[i]&&px<P.dop[i]?-1:0;
+    let up=0,dn=0;for(const m of stocks){const v=m.get(c.d);if(v===1)up++;else if(v===-1)dn++}
+    return {h1:trend(P,i,"h1"),m15:trend(P,i,"m15"),day:dd,up,dn,n:stocks.length,d:c.d}}
+  function replay(P,stocks,need){const b=P.b,N=b.length,trades=[];let i=30,open=null;
+    while(i<N){const c=b[i],t=hm(c.d),a=P.atr[i];
+      if(t<FROM||t>TO||!(a>0)){i++;continue}
+      const [di,why]=trig(P,i);if(!di){i++;continue}
+      const s=read(P,i,stocks);
+      if(s.h1!==di||s.m15!==di||s.day!==di||(di>0?s.up:s.dn)<need){i++;continue}
+      const px=c.c,R=STOP*a,T={d:c.d,di,px,R,sl:px-di*R,tg:px+di*TGT*R,why,i,hw:(di>0?s.up:s.dn)+"/"+s.n,ex:null};let j=i+1;
+      for(;j<N;j++){const x=b[j];
+        if(day(x.d)!==day(c.d)){T.ex={d:b[j-1].d,pts:di*(b[j-1].c-px),why:"Day end"};break}
+        if(di*((di>0?x.l:x.h)-T.sl)<=0){T.ex={d:x.d,pts:-R,why:"Stop hit"};break}
+        if(di*((di>0?x.h:x.l)-T.tg)>=0){T.ex={d:x.d,pts:TGT*R,why:"Target hit"};break}
+        if(j-i>=HOLD||hm(x.d)>="15:15"){T.ex={d:x.d,pts:di*(x.c-px),why:"Time exit"};break}}
+      trades.push(T);if(!T.ex){open=T;break}i=j+1}
+    return {trades,open,now:N?read(P,N-1,stocks):null,last:N?b[N-1]:null}}
+  return {prep,replay,stockDir,HOLD,TO};
+})();
+/*TA-END*/
+const Q5=300000,flash={},TOK={NIFTY:256265,BANKNIFTY:260105,SENSEX:265,HDFCBANK:341249,ICICIBANK:1270529,RELIANCE:738561};
+const HW={NIFTY:[["HDFCBANK","ICICIBANK","RELIANCE"],2],SENSEX:[["HDFCBANK","ICICIBANK","RELIANCE"],2],BANKNIFTY:[["HDFCBANK","ICICIBANK"],2]};
+const STEP={NIFTY:50,BANKNIFTY:100,SENSEX:100};
+let snd=!!store.get("snd"),actx=null;
 function inHours(t,to){const d=new Date(t+330*60000),w=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes();return w>0&&w<6&&m>=555&&m<to}
 function mktOpen(){return inHours(Date.now(),930)}                       // 09:15-15:30, weekdays: signals and alerts
 function fetchOn(t){return inHours(t==null?Date.now():t,935)}            // to 15:35, so the final closing prices are picked up
@@ -553,92 +608,92 @@ function fetchOn(t){return inHours(t==null?Date.now():t,935)}            // to 1
 function needData(a){return !a||fetchOn()||fetchOn(a.ts)}
 let wasOn=fetchOn();
 setInterval(()=>{const on=fetchOn();if(on&&!wasOn&&mcp){
-    for(const n of Object.keys(IDX)){delete cand[n];delete ref[n];delete pref[n];delete brk[n]}
     if(state.expiry&&state.expiry<todayIST())state.expiry=null;
     loadChain();bgCycle();
   }wasOn=on},1000);
-// remember the levels as they stood when each candle started, and the last price seen in it
-function track(name,a,t){
-  if(a.spot==null)return;logTick(name,a.spot,t||a.ts);const s=cand[name]||(cand[name]={}),b=period(t||a.ts);
-  if(s.tb!==undefined&&s.tb!==b&&s.tl!=null)s.self={t:s.tb,c:s.tl};
-  s.tb=b;s.tl=a.spot;
-  if(!ref[name]||ref[name].t<b){if(ref[name])pref[name]=ref[name];const L=glanceLv(a);ref[name]={t:b,s1:L.s1,r1:L.r1,p:a.spot}}
-}
-async function fetchCand(name){
-  const d=todayIST(),p=unwrap(await mcp.callTool("Kite","market",{mode:"historical",instrument_token:sum[name].tok,interval:"15minute",from_date:d,to_date:d},{cache:false}));
+
+/* candles: 14 days on first load (enough for the 1-hour trend), then only today's */
+const ta={bars:{},res:{},busy:false,for:null,tries:0,loaded:false};
+const ymd=t=>new Date(t+330*60000).toISOString().slice(0,10);
+async function taFetch(key){
+  const have=ta.bars[key],to=todayIST(),from=have?to:ymd(Date.now()-14*86400000);
+  const p=unwrap(await mcp.callTool("Kite","market",{mode:"historical",instrument_token:TOK[key],interval:"5minute",from_date:from,to_date:to},{cache:false}));
   const arr=p&&(Array.isArray(p.data)?p.data:Array.isArray(p)?p:null);if(!arr)throw {message:"no candles"};
-  const done=arr.map(c=>({t:Date.parse(c.date),c:c.close})).filter(c=>isFinite(c.t)&&c.c&&c.t+Q15<=Date.now());
-  return done.length?done[done.length-1]:null;
+  const m=have||(ta.bars[key]=new Map()),now=Date.now();
+  for(const c of arr){const d=String(c.date).slice(0,16),t=d.slice(11);if(t<"09:15"||t>"15:25"||!(c.close>0))continue;
+    if(Date.parse(c.date)+Q5>now){m.delete(d);continue}                 // the candle still forming is never used
+    m.set(d,{d,o:c.open,h:c.high,l:c.low,c:c.close})}
 }
-function onCandle(name,k){
-  const s=cand[name];if(s.last&&s.last.t===k.t)return;s.last=k;
-  logCandle(name,k);
-  const a=sum[name];if(!a)return;
-  // a break needs the levels and the price from when that candle STARTED: price must begin on one side and close on the other
-  const R=pref[name]&&pref[name].t===k.t?pref[name]:ref[name]&&ref[name].t===k.t?ref[name]:{};
-  if(R.s1!=null&&R.p>R.s1&&k.c<R.s1)brk[name]={dir:"dn",level:R.s1,c:k.c,t:k.t};
-  else if(R.r1!=null&&R.p<R.r1&&k.c>R.r1)brk[name]={dir:"up",level:R.r1,c:k.c,t:k.t};
-  else{const B=brk[name];if(B&&((B.dir==="dn"&&k.c>B.level)||(B.dir==="up"&&k.c<B.level)))delete brk[name]}
-}
-async function candTick(){
-  if(candBusy||!mcp||document.hidden)return;
-  const now=Date.now(),b=period(now);if(now-b<6000)return;
-  candBusy=true;let ch=false;
-  try{for(const name of Object.keys(IDX)){
-    const s=cand[name]||(cand[name]={});
-    if(s.for===b||!sum[name]||!sum[name].tok||(s.retry&&Date.now()<s.retry))continue;
-    if((s.last||s.idle)&&!fetchOn()){s.for=b;continue}
-    try{const k=await fetchCand(name);s.for=b;s.retry=0;s.idle=!k;if(k){onCandle(name,k);ch=true}}
-    catch(e){s.retry=Date.now()+30000;if(s.self&&s.self.t===b-Q15){s.for=b;onCandle(name,s.self);ch=true}}   // fall back to the price this page saw
-  }}finally{candBusy=false;if(ch)renderGlance()}
-}
-// Three states only. Bounces off a level are never a trade: that idea lost slightly on average in a 3-year price test.
-const MINRR=1.5;
-function signal(name,a,L){
-  const sp=a.spot,f=v=>fmtN(v),none=x=>({k:"wait",t:"NO TRADE",x});
-  if(!mktOpen())return {k:"wait",t:"CLOSED",x:"Last levels: "+[L.s1!=null?`support ${f(L.s1)}`:"",L.r1!=null?`resistance ${f(L.r1)}`:""].filter(Boolean).join(", ")+". Resumes when the market opens."};
-  let B=brk[name];if(B&&Date.now()-B.t>5*Q15){delete brk[name];B=null}   // one hour after the candle closed
-  if(B){
-    const d=B.dir==="up"?1:-1,side=d>0?"above":"below",back=d>0?"below":"above";
-    if(B.tg===undefined){   // fix the plan once, when the candle closes, so it does not move around afterwards
-      const nx=(d>0?[L.r1,L.r2]:[L.s1,L.s2]).find(v=>v!=null&&d*(v-B.c)>0&&v!==B.level);
-      B.tg=nx!=null?nx:null;B.risk=Math.max(Math.abs(B.c-B.level),a.step*0.5);B.rr=B.tg!=null?Math.abs(B.tg-B.c)/B.risk:0;
-    }
-    if(B.tg==null)return none(`Closed ${side} ${f(B.level)}, but there is no clear next level to aim for.`);
-    if(B.rr<MINRR)return none(`Closed ${side} ${f(B.level)}, but the next level ${f(B.tg)} is too close to be worth the risk.`);
-    if(d*(sp-B.tg)>=0)B.hit=1;
-    if(B.hit)return none(`The move from ${f(B.level)} already reached ${f(B.tg)}. Wait for a new setup.`);
-    if(d*(sp-B.c)>Math.abs(B.tg-B.c)/3)B.late=1;
-    if(B.late)return none(`Too late to enter, don't chase. If you are already in: exit on a 15-min close ${back} ${f(B.level)}, target ${f(B.tg)}.`);
-    if(d*(sp-B.level)<0)return none(`Price slipped back ${back} ${f(B.level)}. Don't enter. If you are already in, exit if this 15-min candle closes there.`);
-    return {k:d>0?"buy":"sell",t:d>0?"SETUP · UP":"SETUP · DOWN",B,lv:B.level,tg:B.tg,
-      x:`15-min candle closed ${side} ${f(B.level)}. Exit if a 15-min candle closes back ${back} it.`,plan:[["Enter near",f(B.c)],["Exit level",f(B.level)],["Target",f(B.tg)]],
-      foot:"The exit waits for a candle close, so a loss can be bigger than the gap to the exit level."};
+const barsOf=key=>[...ta.bars[key].values()].sort((a,b)=>a.d<b.d?-1:1);
+function taCompute(){
+  const dirs={};for(const k of ["HDFCBANK","ICICIBANK","RELIANCE"])if(ta.bars[k])dirs[k]=TA.stockDir(barsOf(k));
+  for(const name of Object.keys(IDX)){
+    if(!ta.bars[name]||!HW[name]||HW[name][0].some(k=>!dirs[k]))continue;
+    const r=TA.replay(TA.prep(barsOf(name)),HW[name][0].map(k=>dirs[k]),HW[name][1]);ta.res[name]=r;
+    for(const T of r.trades)if(Date.parse(T.d+":00+05:30")>=tlogFrom)tlog[name+"|"+T.d]={n:name,d:T.d,di:T.di,px:T.px,sl:T.sl,tg:T.tg,ex:T.ex};
   }
-  const R=ref[name]||{};   // same test the candle close will use: price must have started this candle on the other side
-  if(R.s1!=null&&R.p>R.s1&&sp<R.s1)return {k:"watch",t:"GET READY",x:`Below support ${f(R.s1)}. Wait: it only counts if the 15-min candle closes below it.`};
-  if(R.r1!=null&&R.p<R.r1&&sp>R.r1)return {k:"watch",t:"GET READY",x:`Above resistance ${f(R.r1)}. Wait: it only counts if the 15-min candle closes above it.`};
-  if(L.s1==null&&L.r1==null)return none("No clear levels right now.");
-  return none("Next setup: a 15-min close "+[L.r1!=null?`above ${f(L.r1)}`:"",L.s1!=null?`below ${f(L.s1)}`:""].filter(Boolean).join(" or ")+".");
+  const ks=Object.keys(tlog).sort().reverse().slice(0,400),o={};for(const k of ks)o[k]=tlog[k];tlog=o;store.set("talog",tlog);
+  renderTlog();renderGlance();
+}
+async function taTick(){
+  if(ta.busy||!mcp||document.hidden)return;
+  const now=Date.now(),b=Math.floor(now/Q5)*Q5;
+  if(ta.loaded&&(ta.for===b||now-b<7000||!fetchOn()))return;
+  if(ta.retryAt&&now<ta.retryAt)return;
+  ta.busy=true;
+  try{
+    for(const k of [...Object.keys(IDX),"HDFCBANK","ICICIBANK","RELIANCE"])await taFetch(k);
+    ta.loaded=true;taCompute();
+    // during market hours the candle that just closed must be there; if Kite has not published it yet, try again shortly
+    const want=new Date(b-Q5+330*60000).toISOString().slice(0,16),fresh=!mktOpen()||now-b>Q5-20000||[...Object.keys(IDX)].every(n=>ta.bars[n].has(want));
+    if(fresh||++ta.tries>=6){ta.for=b;ta.tries=0;ta.retryAt=0}else ta.retryAt=Date.now()+8000;
+  }catch(e){ta.retryAt=Date.now()+20000}
+  finally{ta.busy=false}
+}
+const clock=d=>d.slice(11,16),addMin=(d,m)=>{const t=(+d.slice(11,13))*60+(+d.slice(14,16))+m;return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+const arrow=v=>v>0?"↑":v<0?"↓":"–";
+// One card state per index. BUY CALL / BUY PUT appears only for the 5 minutes after the trigger candle closes.
+function signal(name,a,L){
+  const r=ta.res[name],f=v=>fmtN(v),sp=a.spot;
+  if(!r||!r.now)return {k:"wait",t:"—",x:"Loading charts…"};
+  const s=r.now,chips=`1H ${arrow(s.h1)} · 15M ${arrow(s.m15)} · Day ${arrow(s.day)} · Big stocks ${s.up}↑ ${s.dn}↓`;
+  const today=todayIST(),done=r.trades.filter(T=>T.d.slice(0,10)===today&&T.ex),pts=done.reduce((x,T)=>x+T.ex.pts,0);
+  const tally=done.length?`Today: ${done.length} signal${done.length>1?"s":""}, ${pts>=0?"+":"−"}${f(Math.abs(pts))} pts.`:"";
+  if(!mktOpen())return {k:"wait",t:"CLOSED",x:tally||"No signal today.",chips};
+  const T=r.open;
+  if(T){
+    const d=T.di,opt=d>0?"CALL":"PUT",by=addMin(T.d,5+TA.HOLD*5)>"15:20"?"15:20":addMin(T.d,5+TA.HOLD*5),plan=[["Entry",f(T.px)],["Stop",f(T.sl)],["Target",f(T.tg)]];
+    const atm=Math.round(T.px/(a.step||STEP[name]))*(a.step||STEP[name]),wall=d>0?L.r1:L.s1;
+    const note=wall!=null&&d*(wall-T.px)>0&&d*(T.tg-wall)>0?` Option sellers' ${d>0?"resistance":"support"} ${f(wall)} sits before the target.`:"";
+    if(d*(sp-T.sl)<=0)return {k:"wait",t:"NO TRADE",x:`Stop ${f(T.sl)} hit on the ${addMin(T.d,5)} ${opt.toLowerCase()} signal. That trade is over.`,chips};
+    if(d*(sp-T.tg)>=0)return {k:"wait",t:"NO TRADE",x:`Target ${f(T.tg)} reached on the ${addMin(T.d,5)} ${opt.toLowerCase()} signal. Book it.`,chips};
+    const age=Date.now()-Date.parse(T.d+":00+05:30")-Q5,fresh=age<Q5&&d*(sp-T.px)<0.5*T.R;
+    if(fresh)return {k:d>0?"buy":"sell",t:"BUY "+opt,T,plan,x:`${d>0?"Up":"Down"}trend on 1-hour and 15-minute, big stocks agree (${T.hw}), and price ${T.why}.`+note,foot:`Nearest strike ${f(atm)} ${d>0?"CE":"PE"}. Exit by ${by} if neither stop nor target is hit.`,chips};
+    return {k:"hold",t:"IN TRADE · "+opt,plan,x:`Signal was at ${addMin(T.d,5)}. Don't enter late. Exit by ${by} if neither is hit.`+note,chips};
+  }
+  const late=clock(s.d)>=TA.TO,d=s.h1!==0&&s.h1===s.m15&&s.h1===s.day&&(s.h1>0?s.up:s.dn)>=HW[name][1]?s.h1:0;
+  if(late)return {k:"wait",t:"NO TRADE",x:"No new signals after 1:30 pm. "+tally,chips};
+  if(clock(s.d)<"09:25")return {k:"wait",t:"NO TRADE",x:"Signals start at 9:30 am.",chips};
+  if(d)return {k:"watch",t:d>0?"READY · UP":"READY · DOWN",x:`Bias is clearly ${d>0?"up":"down"}. Wait for the 5-minute trigger; a ${d>0?"BUY CALL":"BUY PUT"} signal will show here.`,chips};
+  return {k:"wait",t:"NO TRADE",x:"Bias is not clear: the trends below do not agree.",chips};
 }
 function beep(kind){
   if(!snd||!actx)return;try{const f=kind==="buy"?880:kind==="sell"?440:660,t0=actx.currentTime;
     for(const dt of [0,0.22]){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);
       g.gain.setValueAtTime(0.0001,t0+dt);g.gain.exponentialRampToValueAtTime(0.25,t0+dt+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dt+0.16);o.start(t0+dt);o.stop(t0+dt+0.18)}}catch(e){}
 }
-function alertSetup(name,S){flash[name]=Date.now()+7000;setTimeout(renderGlance,7200);beep(S.k)}
 function sndLabel(){$("snd").textContent="Sound alerts: "+(snd?"on":"off");$("snd").setAttribute("aria-pressed",snd?"true":"false")}
 function audioOn(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}}
 $("snd").addEventListener("click",()=>{snd=!snd;store.set("snd",snd);sndLabel();if(snd){audioOn();beep("x")}});
 document.addEventListener("pointerdown",()=>{if(snd&&!actx)audioOn()});   // browsers only allow sound after a tap
 setInterval(()=>{
-  if(mktOpen()){const r=Math.ceil((Q15-Date.now()%Q15)/1000);$("cd").textContent=`15-min candle closes in ${String(Math.floor(r/60)).padStart(2,"0")}:${String(r%60).padStart(2,"0")}`}
+  if(mktOpen()){const r=Math.ceil((Q5-Date.now()%Q5)/1000);$("cd").textContent=`5-min candle closes in ${String(Math.floor(r/60)).padStart(2,"0")}:${String(r%60).padStart(2,"0")}`}
   else $("cd").textContent="Market closed · resumes 9:15 am";
-  candTick();
+  taTick();
 },1000);
 
-/* ---------- fast price: one light call for all four indices every 5 seconds ---------- */
-const UND={NIFTY:"NSE:NIFTY 50",BANKNIFTY:"NSE:NIFTY BANK",FINNIFTY:"NSE:NIFTY FIN SERVICE",SENSEX:"BSE:SENSEX"},PXPOLL=5000;
+/* ---------- fast price: one light call for all indices every 5 seconds ---------- */
+const UND={NIFTY:"NSE:NIFTY 50",BANKNIFTY:"NSE:NIFTY BANK",SENSEX:"BSE:SENSEX"},PXPOLL=5000;
 let pxBusy=false,pxFail=0,pxNext=0;
 async function priceTick(){
   if(pxBusy||!mcp||document.hidden||!fetchOn()||Date.now()<pxNext)return;
@@ -646,63 +701,35 @@ async function priceTick(){
   pxBusy=true;pxNext=Date.now()+PXPOLL;
   try{
     const p=unwrap(await mcp.callTool("Kite","market",{mode:"ltp",instruments:names.map(n=>UND[n])},{cache:false})),q=p&&(p.data||p)||{},now=Date.now();
-    for(const n of names){const v=q[UND[n]],a=sum[n];if(!v||!v.last_price||!a)continue;a.spot=v.last_price;a.pxAt=now;track(n,a,now)}
+    for(const n of names){const v=q[UND[n]],a=sum[n];if(!v||!v.last_price||!a)continue;a.spot=v.last_price;a.pxAt=now}
     pxFail=0;renderGlance();if(last&&sum[state.idx]===last)render(last);
   }catch(e){pxFail++;if(pxFail>=3)pxNext=Date.now()+30000}   // quotes still arrive with the 15-second option refresh
   finally{pxBusy=false}
 }
 setInterval(priceTick,1000);
 
-/* ---------- signal log: what price did after each signal ---------- */
-const LOGWIN=3600000,LATE=120000;
-let slog=(store.get("siglog")||[]).filter(e=>e&&e.t&&e.n);
-for(const e of slog)if(!e.done&&Date.now()-e.t>LOGWIN+LATE){e.done=1;e.res=e.res||"Not tracked"}   // the page was closed before the hour was up
-function logAdd(name,S,a){
-  if(S.k!=="buy"&&S.k!=="sell"||a.spot==null)return;
-  if(slog.some(e=>!e.done&&e.n===name&&e.ty===S.t&&e.lv===S.lv))return;   // already following this one
-  const d=S.k==="buy"?1:-1,tg=S.tg!=null&&d*(S.tg-a.spot)>0?S.tg:null;   // a target only counts if price still has to travel to it
-  slog.unshift({t:Date.now(),n:name,ty:S.t,d,en:a.spot,lv:S.lv!=null?S.lv:null,tg,best:0,worst:0});
-  slog=slog.slice(0,300);store.set("siglog",slog);renderSlog();
-}
-function logTick(name,px,now){
-  let ch=false;
-  for(const e of slog){
-    if(e.done||e.n!==name||now<e.t)continue;
-    const mv=e.d*(px-e.en),age=now-e.t;ch=true;
-    if(mv>e.best)e.best=mv;if(mv<e.worst)e.worst=mv;
-    if(e.m15==null&&age>=900000&&age<900000+LATE)e.m15=mv;
-    if(e.m30==null&&age>=1800000&&age<1800000+LATE)e.m30=mv;
-    if(!e.res){if(e.tg!=null&&e.d*(px-e.tg)>=0)e.res="Target hit";}
-    if(age>=LOGWIN){if(age<LOGWIN+LATE)e.m60=mv;e.done=1;e.res=e.res||"No decision"}
-    else if(!mktOpen()){e.done=1;e.res=e.res||"Market closed"}
-  }
-  if(ch){store.set("siglog",slog);renderSlog()}
-}
-function logCandle(name,k){   // same exit rule as the card: a 15-minute close back across the level
-  let ch=false;for(const e of slog)if(!e.done&&!e.res&&e.n===name&&e.lv!=null&&k.t+Q15>e.t+60000&&e.d*(k.c-e.lv)<0){e.res="Level broke";ch=true}
-  if(ch){store.set("siglog",slog);renderSlog()}
-}
-function renderSlog(){
-  const mvH=v=>v==null?"—":`<span class="${v>0?"pos":v<0?"neg":""}">${v>0?"+":v<0?"−":""}${fmtN(Math.abs(v))}</span>`;
-  const dt=t=>new Date(t).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
-  const by={};for(const e of slog){if(!e.done||e.res==="Not tracked")continue;const g=by[e.ty]||(by[e.ty]={n:0,hit:0,brk:0,s:0,c:0});g.n++;if(e.res==="Target hit")g.hit++;if(e.res==="Level broke")g.brk++;if(e.m30!=null){g.s+=e.m30;g.c++}}
-  const ks=Object.keys(by);
-  $("lsum").innerHTML=ks.length?ks.map(k=>{const g=by[k];return `<span><b>${esc(k)}</b> ${g.n} finished: ${g.hit} hit target, ${g.brk} level broke`+(g.c?`, average ${g.s/g.c>=0?"+":"−"}${fmtN(Math.abs(g.s/g.c))} pts after 30 min`:"")+`</span>`}).join(""):`<span>No finished setups yet. They appear here as the dashboard raises them.</span>`;
-  $("lrows").innerHTML=slog.slice(0,40).map(e=>`<tr><td>${dt(e.t)}</td><td>${esc(e.n)}</td><td class="${e.d>0?"pos":"neg"}">${esc(e.ty)}</td><td>${fmtN(e.en)}</td><td>${e.lv!=null?fmtN(e.lv):"—"}</td><td>${e.tg!=null?fmtN(e.tg):"—"}</td><td>${mvH(e.m15)}</td><td>${mvH(e.m30)}</td><td>${mvH(e.m60)}</td><td>${mvH(e.best)}</td><td>${mvH(e.worst)}</td><td>${esc(e.res||"Tracking…")}${e.done?"":e.res?" (tracking…)":""}</td></tr>`).join("");
+/* ---------- signal log: rebuilt from the candles, so it is complete even if the page was closed ---------- */
+let tlog=store.get("talog")||{},tlogFrom=store.get("talogFrom")||0;
+function renderTlog(){
+  const es=Object.values(tlog).sort((a,b)=>a.d<b.d?1:-1),pt=v=>`<span class="${v>0?"pos":v<0?"neg":""}">${v>0?"+":v<0?"−":""}${fmtN(Math.abs(v))}</span>`;
+  const by={};for(const e of es){if(!e.ex)continue;const g=by[e.n]||(by[e.n]={n:0,w:0,p:0});g.n++;if(e.ex.pts>0)g.w++;g.p+=e.ex.pts}
+  $("lsum").innerHTML=Object.keys(by).length?Object.keys(by).map(k=>`<span><b>${esc(k)}</b> ${by[k].n} signals, ${by[k].w} won, ${by[k].p>=0?"+":"−"}${fmtN(Math.abs(by[k].p))} pts in all</span>`).join(""):`<span>No signals yet. Days without one are normal.</span>`;
+  const dt=d=>new Date(d+":00+05:30").toLocaleDateString("en-GB",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short"})+", "+addMin(d,5);
+  $("lrows").innerHTML=es.slice(0,40).map(e=>`<tr><td>${dt(e.d)}</td><td>${esc(e.n)}</td><td class="${e.di>0?"pos":"neg"}">${e.di>0?"BUY CALL":"BUY PUT"}</td><td>${fmtN(e.px)}</td><td>${fmtN(e.sl)}</td><td>${fmtN(e.tg)}</td><td>${e.ex?pt(e.ex.pts):"—"}</td><td>${e.ex?esc(e.ex.why):"Open"}</td></tr>`).join("");
 }
 let clrArm=0;
-$("lclr").addEventListener("click",()=>{if(Date.now()-clrArm<4000){slog=[];store.set("siglog",slog);renderSlog();$("lclr").textContent="Clear log";clrArm=0}else{clrArm=Date.now();$("lclr").textContent="Tap again to clear";setTimeout(()=>{if(clrArm){$("lclr").textContent="Clear log";clrArm=0}},4000)}});
+$("lclr").addEventListener("click",()=>{if(Date.now()-clrArm<4000){tlog={};tlogFrom=Date.now();store.set("talog",tlog);store.set("talogFrom",tlogFrom);renderTlog();$("lclr").textContent="Clear log";clrArm=0}else{clrArm=Date.now();$("lclr").textContent="Tap again to clear";setTimeout(()=>{if(clrArm){$("lclr").textContent="Clear log";clrArm=0}},4000)}});
 
 function renderGlance(){
-  let h1="",hs="";
+  let h1="",hs="";const alerted=store.get("taAl")||{};
   for(const name of Object.keys(IDX)){
     const a=sum[name],cur=name===state.idx?' class="cur"':"",n=esc(name);
     if(!a||a.spot==null){const w=mcp?"Loading…":"—";hs+=`<button type="button" class="sig${name===state.idx?" cur":""}" data-i="${n}"><span class="sn">${n}</span><span class="sb">—</span><span class="sx" style="color:var(--faint)">${w}</span></button>`;h1+=`<tr data-i="${n}"${cur}><td class="n">${n}</td><td colspan="4" style="color:var(--faint)">${w}</td></tr>`;continue}
-    const L=glanceLv(a),f=v=>v==null?"—":fmtN(v),S=signal(name,a,L),lc=cand[name]&&cand[name].last;
-    if(S.B&&!S.B.al){S.B.al=1;alertSetup(name,S);logAdd(name,S,a)}   // one alert per setup
-    const tm=t=>new Date(t).toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:false});
-    hs+=`<button type="button" class="sig sig-${S.k}${name===state.idx?" cur":""}${flash[name]>Date.now()?" flash":""}" data-i="${n}"><span class="sn">${n}<em>${fmtN(a.spot)}</em></span><span class="sb">${S.t}</span>`+(S.plan?`<span class="tp">${S.plan.map(q=>`<span>${q[0]}<b>${q[1]}</b></span>`).join("")}</span>`:"")+`<span class="sx">${esc(S.x)}</span>`+(S.foot?`<span class="sc">${S.foot}</span>`:"")+
-      (lc?`<span class="sc">Last 15-min close ${fmtN(lc.c)} (${tm(lc.t)}–${tm(lc.t+Q15)})</span>`:"")+`</button>`;
+    const L=glanceLv(a),f=v=>v==null?"—":fmtN(v),S=signal(name,a,L);
+    if(S.T){const key=name+"|"+S.T.d;if(!alerted[key]){alerted[key]=1;store.set("taAl",Object.fromEntries(Object.entries(alerted).slice(-50)));flash[name]=Date.now()+7000;setTimeout(renderGlance,7200);beep(S.k)}}   // one alert per signal, even after a reload
+    hs+=`<button type="button" class="sig sig-${S.k}${name===state.idx?" cur":""}${flash[name]>Date.now()?" flash":""}" data-i="${n}"><span class="sn">${n}<em>${fmtN(a.spot)}</em></span><span class="sb">${S.t}</span>`+
+      (S.plan?`<span class="tp">${S.plan.map(q=>`<span>${q[0]}<b>${q[1]}</b></span>`).join("")}</span>`:"")+`<span class="sx">${esc(S.x)}</span>`+(S.foot?`<span class="sx sf">${esc(S.foot)}</span>`:"")+
+      (S.chips?`<span class="sc">${esc(S.chips)}</span>`:"")+(name==="BANKNIFTY"&&mktOpen()?`<span class="sc sn2">In the 3-year test these rules made nothing on BANKNIFTY.</span>`:"")+`</button>`;
     h1+=`<tr data-i="${n}"${cur}><td class="n">${n}</td><td>${fmtN(a.spot)}<span class="st" style="color:${L.sc}">${L.st}</span><span class="sub tm">${hhmm(new Date(a.ts))}</span></td>`+
       `<td><b class="sup">${f(L.s1)}</b>${L.s2!=null?`<span class="sub">then ${f(L.s2)}</span>`:""}</td>`+
       `<td><b class="res">${f(L.r1)}</b>${L.r2!=null?`<span class="sub">then ${f(L.r2)}</span>`:""}</td>`+
@@ -722,7 +749,7 @@ function start(d){
   const p=store.get("prefs")||{};state.idx=(d&&d.idx)||p.idx||"NIFTY";state.expiry=(d&&d.expiry)||p.expiry||null;
   if(!IDX[state.idx])state.idx="NIFTY";
   if(state.expiry&&state.expiry<todayIST())state.expiry=null;
-  tabs();renderGlance();sndLabel();renderSlog();
+  tabs();renderGlance();sndLabel();renderTlog();
   if(!window.claude||!window.claude.use){say("Open this page in Claude to connect","err");banner("This page reads live data through your Kite connector, which works only when the page is opened in Claude.");return}
   window.claude.use("mcp").then(m=>{mcp=m;if(!m){say("Kite not available","err");banner("This page needs your Zerodha Kite connector. Add it in Claude's connector settings (URL https://mcp.kite.trade/mcp), log in, and reload this page.");return}renderGlance();loadChain();bgTimer=setTimeout(bgCycle,4000)});
 }
