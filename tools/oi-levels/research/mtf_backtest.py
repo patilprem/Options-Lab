@@ -1,5 +1,5 @@
-import json,math,glob,statistics as st,sys
-D='/root/.claude/projects/-home-user-Options-Lab/aaf3e6c0-2c95-5aa0-8ab8-f797016d75bb/tool-results/mcp-Kite-market-'
+import os,json,math,glob,statistics as st,sys
+D=os.environ.get('KITE_DATA','data')+'/mcp-Kite-market-'   # folder with saved Kite 5-minute candle files
 NIFTY='ncazcqfchwoa nhjnciasdysx dljfqiixizcy zyaebfnbwxax xgspnhncryso aejbsxjuhthj bxxroaboazfw ffoslfotofrw uepaksmepfpu kchcpsvinzhr dvnfovxpllhe'
 def load(names):
     m={}
@@ -129,7 +129,7 @@ def run(P,entry='pull',f=(),stopk=1.5,tgt=2.0,hold=12,other=None,cost=0.0,tend='
             if j-i>=hold or x['date'][11:16]>='15:15': res=di*(x['close']-px);break
             j+=1
         if res is None: break
-        out.append((c['date'],di,res/R-cost,R,px));i=j+1
+        k=j-1 if b[j]['date'][:10]!=c['date'][:10] else j;out.append((c['date'],di,res/R-cost,R,px,b[k]['date'],i));i=j+1
     return out
 def s(x):
     if len(x)<20: return f'n={len(x)} (too few)'

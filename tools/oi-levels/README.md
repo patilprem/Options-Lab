@@ -29,8 +29,20 @@ and the average gain was roughly 0.15 times the risk. BANKNIFTY showed no gain.
 Caveats: about 40 rule variants were tried, so the result is flattered by
 selection; NIFTY and SENSEX move together, so they are not two independent
 confirmations; option costs and time decay are not modelled.
-`research/mtf_backtest.py` holds the test engine (it expects Kite 5-minute
-candle files). Open interest is shown as levels only; earlier tests of
+
+Extra filters tested on those signals and rejected, because none separated good
+trades from bad in both halves of the data on both NIFTY and SENSEX: true VWAP
+of the heavyweight stocks, breadth of 10 large stocks, previous day's close and
+high/low, and India VIX (direction, agreement, level). Futures VWAP and futures
+OI had only two months of history, too few trades to judge.
+
+Priced as buying the nearest at-the-money weekly option (Black-Scholes at India
+VIX, assumed round-trip cost of 2 premium points on NIFTY and 8 on SENSEX), the
+average was +4.0 points on NIFTY and +11.0 on SENSEX, but from July 2025 only
++1.5 (t=1.0) and +5.8 (t=1.1), which cannot be told apart from zero.
+
+`research/mtf_backtest.py` holds the test engine (it and `research/filters_backtest.py` expect
+Kite 5-minute candle files at the paths set inside them). Open interest is shown as levels only; earlier tests of
 OI-style level signals found no edge.
 Nothing here is trading advice.
 
